@@ -39,6 +39,32 @@ a { @apply text-accent; }
 .iconbtn:hover, .iconbtn[aria-expanded="true"] { background: #eef4f9; }
 .mobonly { display: none; }
 #mobile-menu { max-height: min(530px, 65dvh); overflow-y: auto; }
+.mobile-menu-item { border-bottom: 1px solid #edf1f5; }
+.mobile-menu-link {
+  @apply flex items-center justify-between gap-3 min-h-[52px] text-[17px] font-medium text-ink no-underline;
+}
+summary.mobile-menu-link { @apply cursor-pointer list-none; }
+summary.mobile-menu-link::-webkit-details-marker { display: none; }
+summary.mobile-menu-link::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border: solid #64748b;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] > .mobile-menu-link::after { transform: rotate(225deg); }
+.mobile-submenu { @apply m-0 list-none pl-4 pr-0 pb-2; }
+
+.search-scopes {
+  @apply grid max-w-full min-h-[52px] rounded-[10px] overflow-hidden bg-white;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  border: 1px solid #b9c7d4;
+}
+.search-scopes button { @apply border-0 px-3 py-2 text-sm font-bold text-ink cursor-pointer; }
+.search-scopes button + button { border-left: 1px solid #b9c7d4; }
+.search-scopes button:focus-visible { outline-offset: -3px; }
 .social-link {
   @apply flex items-center justify-center rounded-full;
   width: 34px;
@@ -110,6 +136,7 @@ a { @apply text-accent; }
 .announcement-title { @apply relative font-bold; max-width: 640px; font-size: 36px; line-height: 1.15; }
 [data-carousel] [data-slide] { opacity: 0; visibility: hidden; pointer-events: none; }
 [data-carousel] [data-slide][data-active] { opacity: 1; visibility: visible; pointer-events: auto; }
+[data-carousel="banners"] [data-carousel-go] span { background: rgba(255,255,255,.45); }
 [data-carousel="banners"] [aria-current="true"] span { background: #ffd200; }
 
 .initiative-grid { @apply grid grid-cols-2 gap-6; }
@@ -128,7 +155,22 @@ a { @apply text-accent; }
 .stat-number { font-size: clamp(36px, 4.55vw, 68px); }
 
 .projects-v2 { padding-block: 58px 42px; }
-.project-list { @apply relative grid list-none m-0 p-0; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 25px; }
+.project-list {
+  --projects-per-page: 6;
+  --project-gap: 25px;
+  @apply relative grid list-none m-0 p-0;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--projects-per-page) - 1) * var(--project-gap)) / var(--projects-per-page));
+  column-gap: var(--project-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.project-list[data-partial-page]::after {
+  content: '';
+  grid-column: span var(--project-empty-columns);
+}
+.project-card[data-page-start] { scroll-snap-align: start; }
 .project-card { @apply p-3.5 rounded-xl bg-white; border: 1px solid #d4d8dc; }
 .project-card img { @apply block w-full h-auto object-cover; aspect-ratio: 271 / 196; }
 .project-card:focus { outline: 2px solid #007dc3; outline-offset: -2px; }
@@ -138,7 +180,12 @@ a { @apply text-accent; }
 .project-dots [aria-current="true"] span { @apply bg-navy; }
 .footer-inner { padding-block: 56px 32px; }
 
+@media (max-width: 1599px) {
+  .project-list { --projects-per-page: 4; }
+}
+
 @media (max-width: 1160px) {
+  .project-list { --projects-per-page: 3; }
   .nav-desktop { display: none; }
   .mobonly { display: flex; }
   .direction-link { gap: 15px; padding-inline: 15px; }
@@ -155,12 +202,11 @@ a { @apply text-accent; }
   .frame { width: calc(100% - 48px); }
   .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .events-grid { grid-template-columns: 1fr; }
-  .project-list { display: flex; gap: 16px; overflow: auto; scroll-snap-type: x mandatory; padding-bottom: 5px; }
-  .project-card { flex: 0 0 100%; max-width: min(385px, 100%); scroll-snap-align: start; }
-  .project-list::after { content: ''; flex: 0 0 max(0px, calc(100% - 385px - 16px)); }
+  .project-list { --projects-per-page: 2; --project-gap: 16px; }
 }
 
 @media (max-width: 620px) {
+  .project-list { --projects-per-page: 1; }
   .frame { width: calc(100% - 36px); }
   .wrap { padding-inline: 18px; }
   .site-header { min-height: 72px; }

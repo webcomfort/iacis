@@ -11,6 +11,11 @@ const searchResults = document.querySelector('#site-search-results');
 const searchToggle = header.querySelector('[aria-controls="header-search"]');
 let currentMenu = -1;
 let pinnedMenu = false;
+const searchScopes = {
+  site: ['Поиск по сайту', 'Новости, мероприятия, документы, люди'],
+  news: ['Поиск по новостям', 'Заголовок или ключевые слова новости'],
+  docs: ['Поиск по базе документов', 'Название, номер или ключевые слова документа'],
+};
 let searchMode = 'site';
 let searchTrigger = searchToggle;
 
@@ -20,6 +25,18 @@ function showMenu(index) {
     button.setAttribute('aria-expanded', i === index);
     menuPanels[i].hidden = i !== index;
   });
+}
+
+// Use the desktop navigation as the source for both menus.
+for (const submenu of mobileMenu.querySelectorAll('[data-mobile-submenu]')) {
+  const panel = document.getElementById(submenu.dataset.mobileSubmenu);
+  const list = submenu.querySelector('ul');
+  const links = panel.querySelectorAll('a');
+  for (const link of links) {
+    const item = document.createElement('li');
+    item.append(link.cloneNode(true));
+    list.append(item);
+  }
 }
 
 function showMobileMenu(open) {
@@ -40,13 +57,11 @@ function openSearch(mode, trigger) {
   showMobileMenu(false);
   if (!searchPanel.contains(trigger)) searchTrigger = trigger;
   searchMode = mode;
-  const documents = mode === 'docs';
   searchPanel.hidden = false;
   searchToggle.setAttribute('aria-expanded', 'true');
-  searchForm.querySelector('label').textContent = documents ? 'Поиск по базе документов' : 'Поиск по сайту';
-  searchInput.placeholder = documents
-    ? 'Название, номер или ключевые слова документа'
-    : 'Новости, мероприятия, документы, люди';
+  const [label, placeholder] = searchScopes[mode];
+  searchForm.querySelector('label').textContent = label;
+  searchInput.placeholder = placeholder;
   for (const button of searchForm.querySelectorAll('[data-search-mode]')) {
     button.setAttribute('aria-pressed', button.dataset.searchMode === mode);
   }
@@ -110,6 +125,12 @@ document.addEventListener('keydown', (event) => {
   if (!searchPanel.hidden) {
     closeSearch(true);
   } else if (!mobileMenu.hidden) {
+    const expanded = document.activeElement.closest('#mobile-menu details[open]');
+    if (expanded) {
+      expanded.open = false;
+      expanded.querySelector('summary').focus();
+      return;
+    }
     showMobileMenu(false);
     mobileToggle.focus();
   } else if (currentMenu !== -1) {
@@ -168,7 +189,7 @@ const siteEntries = [...document.querySelectorAll('main > section[aria-labelledb
       || item.textContent;
     entries.push({ id: item.id, title: title.trim(), text: item.textContent + ' ' + title });
   }
-  return entries;
+  return entries.map((entry) => ({ ...entry, section: section.id }));
 });
 
 searchForm.addEventListener('submit', (event) => {
@@ -184,7 +205,10 @@ searchForm.addEventListener('submit', (event) => {
   }
 
   const query = normalize(searchInput.value);
-  const matches = query ? siteEntries.filter((entry) => normalize(entry.text).includes(query)) : [];
+  const matches = query ? siteEntries.filter((entry) =>
+    (searchMode !== 'news' || (entry.section === 'news' && entry.id !== 'news'))
+      && normalize(entry.text).includes(query)
+  ) : [];
   searchResults.replaceChildren();
   searchResults.hidden = false;
 
@@ -238,29 +262,64 @@ function setupAnnouncements(carousel) {
 setupAnnouncements(document.querySelector('[data-carousel="banners"]'));
 
 const projectList = document.querySelector('#project-list');
-const projectButtons = [...document.querySelectorAll('[data-project]')];
-const projectCards = projectButtons.map((button) => document.getElementById(button.getAttribute('aria-controls')));
+const projectDots = document.querySelector('.project-dots');
+const projectCards = [...projectList.querySelectorAll('.project-card')];
+let projectsPerPage = 0;
+let projectPages = [];
 
-function selectProject(index) {
-  projectButtons.forEach((button, i) => button.setAttribute('aria-current', i === index));
+function activeProjectPage() {
+  return projectPages.reduce((closest, card, index) => (
+    Math.abs(card.offsetLeft - projectList.scrollLeft)
+      < Math.abs(projectPages[closest].offsetLeft - projectList.scrollLeft) ? index : closest
+  ), 0);
 }
 
-projectButtons.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    const card = projectCards[index];
-    selectProject(index);
-    card.focus({ preventScroll: true });
-    projectList.scrollTo({ left: card.offsetLeft });
+function updateProjectDots() {
+  const active = activeProjectPage();
+  [...projectDots.children].forEach((button, index) => {
+    button.setAttribute('aria-current', index === active);
   });
-});
+}
 
-projectList.addEventListener('scroll', () => {
-  const nearest = projectCards.reduce((closest, card, i) => (
-    Math.abs(card.offsetLeft - projectList.scrollLeft) < Math.abs(projectCards[closest].offsetLeft - projectList.scrollLeft)
-      ? i : closest
-  ), 0);
-  selectProject(nearest);
-}, { passive: true });
+function layoutProjectPages() {
+  const perPage = Number(getComputedStyle(projectList).getPropertyValue('--projects-per-page'));
+  if (perPage === projectsPerPage) return;
+
+  const firstVisible = activeProjectPage() * projectsPerPage;
+  projectsPerPage = perPage;
+  projectPages = projectCards.filter((card, index) => {
+    const start = index % perPage === 0;
+    card.toggleAttribute('data-page-start', start);
+    return start;
+  });
+
+  const emptyColumns = (perPage - projectCards.length % perPage) % perPage;
+  projectList.style.setProperty('--project-empty-columns', emptyColumns);
+  projectList.toggleAttribute('data-partial-page', emptyColumns > 0);
+
+  const buttons = projectPages.map((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', projectList.id);
+    button.setAttribute('aria-label', 'Страница проектов ' + (index + 1) + ' из ' + projectPages.length);
+    button.append(document.createElement('span'));
+    button.addEventListener('click', () => {
+      projectList.scrollTo({
+        left: card.offsetLeft,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      });
+    });
+    return button;
+  });
+  projectDots.replaceChildren(...buttons);
+  projectDots.hidden = buttons.length <= 1;
+  projectList.scrollTo({ left: projectPages[Math.floor(firstVisible / perPage)].offsetLeft, behavior: 'instant' });
+  updateProjectDots();
+}
+
+layoutProjectPages();
+new ResizeObserver(layoutProjectPages).observe(projectList);
+projectList.addEventListener('scroll', updateProjectDots, { passive: true });
 
 const clocks = [...document.querySelectorAll('time[data-zone]')].map((element) => ({
   element,

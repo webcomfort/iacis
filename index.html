@@ -79,9 +79,10 @@
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5866" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
         <input id="q" type="search" placeholder="Новости, мероприятия, документы, люди" class="[flex:1] [border:0] [outline:none] text-[17px] text-ink bg-transparent min-w-0">
       </div>
-      <div role="group" aria-label="Где искать" class="flex items-stretch h-[52px] [border:1px_solid_#b9c7d4] rounded-[10px] overflow-hidden bg-white">
-        <button type="button" aria-pressed="true" data-search-mode="site" class="h-full [padding:0_18px] [border:0] rounded-none bg-white text-ink text-[14px] font-bold cursor-pointer whitespace-nowrap">По сайту</button>
-        <button type="button" aria-pressed="false" data-search-mode="docs" class="h-full [padding:0_18px] [border:0] [border-left:1px_solid_#b9c7d4] rounded-none bg-white text-ink text-[14px] font-bold cursor-pointer whitespace-nowrap">По базе документов</button>
+      <div role="group" aria-label="Где искать" class="search-scopes">
+        <button type="button" aria-pressed="true" data-search-mode="site">По сайту</button>
+        <button type="button" aria-pressed="false" data-search-mode="news">По новостям</button>
+        <button type="button" aria-pressed="false" data-search-mode="docs">По базе документов</button>
       </div>
       <button type="submit" class="h-[52px] [padding:0_26px] [border:0] rounded-[10px] bg-accent text-white text-[16px] font-semibold cursor-pointer">Найти</button>
       <button type="button" aria-label="Закрыть поиск" data-close-search="" class="w-11 h-11 [border:0] bg-none text-[#4a5866] cursor-pointer flex items-center justify-center">
@@ -210,14 +211,43 @@
   <!-- mobile menu -->
   <nav id="mobile-menu" hidden aria-label="Мобильное меню" class="absolute left-0 right-0 top-[100%] bg-white [border-top:1px_solid_#e3e9ef] [box-shadow:0_18px_40px_rgba(16,32,47,0.12)] [padding:8px_24px_20px]">
       <ul class="list-none m-0 p-0">
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#top" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Об организации<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#directions" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Деятельность<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#documents" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Документы<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#directions" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">МИМРД<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#news" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Новости<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#news" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Медиа<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-        <li><a class="nav-link" href="#palace">Таврический дворец</a></li>
+        <li class="mobile-menu-item">
+          <details data-mobile-submenu="menu-0">
+            <summary class="mobile-menu-link">Об организации</summary>
+            <ul class="mobile-submenu"></ul>
+          </details>
+        </li>
+        <li class="mobile-menu-item">
+          <details data-mobile-submenu="menu-1">
+            <summary class="mobile-menu-link">Деятельность</summary>
+            <ul class="mobile-submenu"></ul>
+          </details>
+        </li>
+        <li class="mobile-menu-item">
+          <details data-mobile-submenu="menu-3">
+            <summary class="mobile-menu-link">Документы</summary>
+            <ul class="mobile-submenu"></ul>
+          </details>
+        </li>
+        <li class="mobile-menu-item">
+          <details data-mobile-submenu="menu-4">
+            <summary class="mobile-menu-link">МИМРД</summary>
+            <ul class="mobile-submenu"></ul>
+          </details>
+        </li>
+        <li class="mobile-menu-item">
+          <details data-mobile-submenu="menu-5">
+            <summary class="mobile-menu-link">Новости</summary>
+            <ul class="mobile-submenu"></ul>
+          </details>
+        </li>
+        <li class="mobile-menu-item">
+          <details data-mobile-submenu="menu-6">
+            <summary class="mobile-menu-link">Медиа</summary>
+            <ul class="mobile-submenu"></ul>
+          </details>
+        </li>
+        <li class="mobile-menu-item"><a class="mobile-menu-link" href="#palace">Таврический дворец</a></li>
       </ul>
       <div class="flex gap-[10px] mt-4">
         <a href="#top" class="h-11 [padding:0_16px] flex items-center rounded-[8px] bg-ink text-white font-bold no-underline">RU</a>
@@ -435,13 +465,13 @@
           </a>
         <div class="absolute z-[2] left-11 bottom-[26px] flex gap-2 items-center">
           <button type="button" aria-label="Баннер 1: Дни креативной экономики" aria-current="false" data-carousel-go="0" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
-              <span class="block h-1 w-6 rounded-[2px] bg-gold"></span>
+              <span class="block h-1 w-6 rounded-[2px]"></span>
             </button>
           <button type="button" aria-label="Баннер 2: Избирательные системы стран мира" aria-current="false" data-carousel-go="1" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
-              <span class="block h-1 w-6 rounded-[2px] [background:rgba(255,255,255,0.45)]"></span>
+              <span class="block h-1 w-6 rounded-[2px]"></span>
             </button>
           <button type="button" aria-label="Баннер 3: Аккредитация на мероприятия МПА СНГ" aria-current="true" data-carousel-go="2" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
-              <span class="block h-1 w-6 rounded-[2px] [background:rgba(255,255,255,0.45)]"></span>
+              <span class="block h-1 w-6 rounded-[2px]"></span>
             </button>
         </div>
         <div class="absolute z-[2] right-6 bottom-[18px] flex gap-2">
@@ -504,10 +534,7 @@
       <li class="project-card" id="project-7" tabindex="-1"><img src="./assets-new/banner-3.webp" alt="Конференция «Русский язык — основа интеграционного диалога в регионе СНГ»" width="271" height="196" loading="lazy"></li>
       <li class="project-card" id="project-8" tabindex="-1"><img src="./assets-new/banner-4.webp" alt="Конференция «Н. М. Карамзин: путь через столетия»" width="271" height="196" loading="lazy"></li>
     </ul>
-    <div class="project-dots" role="group" aria-label="Выбор проекта">
-      <button type="button" data-project="1" aria-controls="project-1" aria-label="Журнал «Диалог: политика, право, экономика»" aria-current="true"><span></span></button>
-      <button type="button" data-project="2" aria-controls="project-2" aria-label="Форум «Устойчивое развитие горных территорий»" aria-current="false"><span></span></button>
-    </div>
+    <div class="project-dots" role="group" aria-label="Страницы проектов"></div>
   </div>
 </section>
 

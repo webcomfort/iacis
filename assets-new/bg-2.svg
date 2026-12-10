@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 259 217" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-1194.55,-2555.15)">
+        <g transform="matrix(1.00248,0,0,1.00248,-2.83804,198.255)">
+            <g transform="matrix(1,0,0,1,1271,2382.12)">
+                <rect x="0" y="0" width="150" height="150" style="fill:rgb(212,234,219);"/>
+            </g>
+        </g>
+        <g transform="matrix(1.00248,0,0,1.00248,-2.83804,198.255)">
+            <g transform="matrix(0.707107,0.707107,-0.707107,0.707107,1389.93,2307.12)">
+                <rect x="0" y="62.132" width="150" height="150" style="fill:rgb(212,234,219);"/>
+            </g>
+        </g>
+        <g transform="matrix(1.00248,0,0,1.00248,-2.83804,198.255)">
+            <g transform="matrix(0.927184,0.374607,-0.374607,0.927184,1230.51,2457.72)">
+                <clipPath id="_clip1">
+                    <path d="M0,24.522L64,24.522L64,88.522L0,88.522L0,24.522Z" clip-rule="nonzero"/>
+                </clipPath>
+                <g clip-path="url(#_clip1)">
+                    <path d="M0,24.522L0,22.522L-2,22.522L-2,24.522L0,24.522ZM64,24.522L66,24.522L66,22.522L64,22.522L64,24.522ZM64,88.522L64,90.522L66,90.522L66,88.522L64,88.522ZM0,88.522L-2,88.522L-2,90.522L0,90.522L0,88.522ZM0,22.522L0,26.522L64,26.522L64,22.522L0,22.522ZM66,24.522L62,24.522L62,88.522L66,88.522L66,24.522ZM64,90.522L64,86.522L0,86.522L0,90.522L64,90.522ZM-2,88.522L2,88.522L2,24.522L-2,24.522L-2,88.522Z" style="fill:rgb(226,195,104);fill-rule:nonzero;"/>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(1.00248,0,0,1.00248,-2.83804,198.255)">
+            <g transform="matrix(0.390731,0.920505,-0.920505,0.390731,1279.11,2470.33)">
+                <clipPath id="_clip2">
+                    <path d="M0,25.164L64,25.164L64,89.164L0,89.164L0,25.164Z" clip-rule="nonzero"/>
+                </clipPath>
+                <g clip-path="url(#_clip2)">
+                    <path d="M0,25.164L0,23.164L-2,23.164L-2,25.164L0,25.164ZM64,25.164L66,25.164L66,23.164L64,23.164L64,25.164ZM64,89.164L64,91.164L66,91.164L66,89.164L64,89.164ZM0,89.164L-2,89.164L-2,91.164L0,91.164L0,89.164ZM0,23.164L0,27.164L64,27.164L64,23.164L0,23.164ZM66,25.164L62,25.164L62,89.164L66,89.164L66,25.164ZM64,91.164L64,87.164L0,87.164L0,91.164L64,91.164ZM-2,89.164L2,89.164L2,25.164L-2,25.164L-2,89.164Z" style="fill:rgb(226,195,104);fill-rule:nonzero;"/>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(1.00248,0,0,1.00248,-2.83804,198.255)">
+            <g transform="matrix(1,0,0,1,1329,2448.12)">
+                <clipPath id="_clip3">
+                    <path d="M20,4C31.046,4 40,12.954 40,24C40,35.046 31.046,44 20,44C8.954,44 0,35.046 0,24C0,12.954 8.954,4 20,4Z" clip-rule="nonzero"/>
+                </clipPath>
+                <g clip-path="url(#_clip3)">
+                    <path d="M20,46L20,42C10.059,42 2,33.941 2,24L-2,24C-2,36.15 7.85,46 20,46ZM42,24L38,24C38,33.941 29.941,42 20,42L20,46C32.15,46 42,36.15 42,24ZM20,2L20,6C29.941,6 38,14.059 38,24L42,24C42,11.85 32.15,2 20,2ZM20,6L20,2C7.85,2 -2,11.85 -2,24L2,24C2,14.059 10.059,6 20,6Z" style="fill:white;fill-rule:nonzero;"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

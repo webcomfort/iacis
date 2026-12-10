@@ -128,7 +128,7 @@ a { @apply text-accent; }
 .stat-number { font-size: clamp(36px, 4.55vw, 68px); }
 
 .projects-v2 { padding-block: 58px 42px; }
-.project-list { @apply relative grid list-none m-0 p-0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; }
+.project-list { @apply relative grid list-none m-0 p-0; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 25px; }
 .project-card { @apply p-3.5 rounded-xl bg-white; border: 1px solid #d4d8dc; }
 .project-card img { @apply block w-full h-auto object-cover; aspect-ratio: 271 / 196; }
 .project-card:focus { outline: 2px solid #007dc3; outline-offset: -2px; }

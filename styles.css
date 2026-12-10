@@ -1638,8 +1638,8 @@ a {
   display: grid;
   list-style-type: none;
   padding: 0px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 44px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 25px;
 }
 
 .project-card {

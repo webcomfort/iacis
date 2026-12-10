@@ -941,6 +941,10 @@
   justify-content: center;
 }
 
+.\[margin\:0_0_0_16px\] {
+  margin: 0 0 0 16px;
+}
+
 .\[margin\:0_0_10px\] {
   margin: 0 0 10px;
 }
@@ -1067,6 +1071,7 @@ body {
 
 button, input {
   font-family: inherit;
+  outline: none !important;
 }
 
 button {
@@ -1145,7 +1150,7 @@ a {
 }
 
 .navbtn, .nav-link {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .nav-link {
@@ -1307,15 +1312,15 @@ a {
 .direction-link h3 {
   margin-top: 0px;
   margin-bottom: 0.25rem;
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
   font-weight: 700;
 }
 
 .direction-link p {
   margin: 0px;
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   line-height: 1.375;
   --tw-text-opacity: 1;
   color: rgb(51 65 85 / var(--tw-text-opacity, 1));
@@ -1352,8 +1357,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
   text-decoration-line: none;
   color: #0a3f73;
@@ -1471,8 +1476,8 @@ a {
 
 .event-item h3 {
   margin: 0px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 500;
   line-height: 1.25;
   color: #123a5e;
@@ -1481,8 +1486,8 @@ a {
 .event-item p {
   margin-top: 0.5rem;
   margin-bottom: 0px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   --tw-text-opacity: 1;
   color: rgb(71 85 105 / var(--tw-text-opacity, 1));
 }
@@ -1578,9 +1583,14 @@ a {
 
 .initiative small {
   margin-bottom: 0.25rem;
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 600;
+}
+
+.initiative strong {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
 }
 
 .initiative-health {
@@ -1708,6 +1718,10 @@ a {
 
   .initiative-grid {
     gap: 12px;
+  }
+
+  time {
+    display: none;
   }
 }
 

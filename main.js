@@ -31,7 +31,7 @@ function showMenu(index) {
 for (const submenu of mobileMenu.querySelectorAll('[data-mobile-submenu]')) {
   const panel = document.getElementById(submenu.dataset.mobileSubmenu);
   const list = submenu.querySelector('ul');
-  const links = panel.querySelectorAll('a');
+  const links = panel.querySelectorAll('ul a');
   for (const link of links) {
     const item = document.createElement('li');
     item.append(link.cloneNode(true));

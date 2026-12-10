@@ -14,14 +14,23 @@
 <div class="page">
 
 <!-- ============ HEADER ============ -->
-<header class="sticky top-0 z-50 bg-white [border-bottom:1px_solid_#e3e9ef]">
-  <div class="hdr wrap w-full [padding:0_48px] h-[72px] flex items-center gap-6 [transition:height_200ms_ease]">
+<div class="country-strip"><ul class="frame country-list" aria-label="Местное время в государствах — участниках МПА СНГ">
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-1.webp" width="55" height="31" alt="Азербайджан"><time data-zone="Asia/Baku" aria-label="Местное время — Азербайджан" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-2.webp" width="55" height="31" alt="Армения"><time data-zone="Asia/Yerevan" aria-label="Местное время — Армения" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-3.webp" width="55" height="31" alt="Беларусь"><time data-zone="Europe/Minsk" aria-label="Местное время — Беларусь" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-4.webp" width="55" height="31" alt="Казахстан"><time data-zone="Asia/Almaty" aria-label="Местное время — Казахстан" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-5.webp" width="55" height="31" alt="Кыргызстан"><time data-zone="Asia/Bishkek" aria-label="Местное время — Кыргызстан" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-6.webp" width="55" height="31" alt="Россия"><time data-zone="Europe/Moscow" aria-label="Местное время — Россия" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-7.webp" width="55" height="31" alt="Таджикистан"><time data-zone="Asia/Dushanbe" aria-label="Местное время — Таджикистан" class="tabular-nums"></time></li>
+  <li class="flex items-center gap-2"><img src="./assets-new/flag-8.webp" width="55" height="31" alt="Узбекистан"><time data-zone="Asia/Tashkent" aria-label="Местное время — Узбекистан" class="tabular-nums"></time></li>
+</ul></div>
+<header class="relative z-50 bg-white">
+  <div class="site-header frame flex items-center gap-5">
     <a href="#top" aria-label="МПА СНГ — на главную" class="flex items-center gap-3 no-underline shrink-0">
-      <img src="./assets/ea5cd78d4ec43cd43285107dabe56045.svg" alt="" class="w-12 h-12 block [transition:width_200ms_ease,_height_200ms_ease]">
-      <img class="brandname h-10 w-[auto] block [transition:height_200ms_ease]" src="./assets/b88b41036f76655651ed2f28d7c5ce74.svg" alt="Межпарламентская Ассамблея государств — участников Содружества Независимых Государств">
+      <img src="./assets-new/logo.webp" alt="" width="62" height="62">
     </a>
 
-    <nav class="nav-desktop [flex:1_1_auto] flex justify-center min-w-0" aria-label="Основное меню">
+    <nav class="nav-desktop [flex:1_1_auto] flex justify-end min-w-0" aria-label="Основное меню">
       <ul class="list-none m-0 p-0 flex gap-[2px] items-stretch">
         <li class="flex">
             <button class="navbtn bg-none [border:0] [padding:0_11px] h-11 text-[15px] font-medium text-ink cursor-pointer whitespace-nowrap [border-bottom:2px_solid_transparent]" type="button" aria-expanded="false" data-menu-toggle="0" aria-controls="menu-0">Об организации</button>
@@ -29,9 +38,7 @@
         <li class="flex">
             <button class="navbtn bg-none [border:0] [padding:0_11px] h-11 text-[15px] font-medium text-ink cursor-pointer whitespace-nowrap [border-bottom:2px_solid_transparent]" type="button" aria-expanded="false" data-menu-toggle="1" aria-controls="menu-1">Деятельность</button>
           </li>
-        <li class="flex">
-            <button class="navbtn bg-none [border:0] [padding:0_11px] h-11 text-[15px] font-medium text-ink cursor-pointer whitespace-nowrap [border-bottom:2px_solid_transparent]" type="button" aria-expanded="false" data-menu-toggle="2" aria-controls="menu-2">Законы и рекомендации</button>
-          </li>
+
         <li class="flex">
             <button class="navbtn bg-none [border:0] [padding:0_11px] h-11 text-[15px] font-medium text-ink cursor-pointer whitespace-nowrap [border-bottom:2px_solid_transparent]" type="button" aria-expanded="false" data-menu-toggle="3" aria-controls="menu-3">Документы</button>
           </li>
@@ -44,16 +51,19 @@
         <li class="flex">
             <button class="navbtn bg-none [border:0] [padding:0_11px] h-11 text-[15px] font-medium text-ink cursor-pointer whitespace-nowrap [border-bottom:2px_solid_transparent]" type="button" aria-expanded="false" data-menu-toggle="6" aria-controls="menu-6">Медиа</button>
           </li>
+        <li class="flex"><a class="navbtn nav-link" href="#palace">Таврический дворец</a></li>
       </ul>
     </nav>
 
     <div class="flex items-center gap-1 shrink-0 ml-[auto]">
-      <button class="iconbtn w-11 h-11 [border:0] rounded-[8px] bg-transparent text-ink flex items-center justify-center cursor-pointer" type="button" aria-label="Поиск по сайту" aria-expanded="false" aria-controls="header-search" data-search-mode="site">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
-      </button>
+      <button class="iconbtn w-11 h-11 [border:0] rounded-[8px] bg-transparent text-ink flex items-center justify-center cursor-pointer" type="button" aria-label="Поиск по сайту" aria-expanded="false" aria-controls="header-search" data-search-mode="site"><img src="./assets-new/icon-search.svg" alt="" width="17" height="17" class="ui-icon"></button>
       <div class="langsw flex items-center [margin:0_6px] [border:1px_solid_#cfd9e3] rounded-[8px] overflow-hidden h-[34px]" role="group" aria-label="Язык сайта">
         <a href="#top" aria-current="true" class="[padding:0_10px] h-[34px] flex items-center text-[13px] font-bold bg-ink text-white no-underline">RU</a>
         <a href="#en" class="[padding:0_10px] h-[34px] flex items-center text-[13px] font-semibold text-ink no-underline">EN</a>
+      </div>
+      <div class="header-social flex gap-2">
+        <a href="https://t.me/CISLive" aria-label="Telegram" class="social-link"><img src="./assets-new/icon-telegram.svg" alt="" width="19" height="19" class="ui-icon"></a>
+        <a href="https://vk.com/iacis" aria-label="ВКонтакте" class="social-link"><img src="./assets-new/icon-vk.svg" alt="" width="19" height="19" class="ui-icon"></a>
       </div>
       <button class="mobonly iconbtn w-11 h-11 [border:0] rounded-[8px] bg-none text-ink items-center justify-center cursor-pointer" type="button" aria-label="Открыть меню" aria-expanded="false" data-toggle-mobile aria-controls="mobile-menu">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
@@ -122,23 +132,6 @@
         <ul class="list-none m-0 pt-0 pr-0 pb-0 flex flex-col gap-[2px] [border-left:1px_solid_#e3e9ef] pl-7">
             <li><a href="#page" class="flex items-center min-h-11 text-[16px] font-medium text-ink no-underline">Мероприятия</a></li>
             <li><a href="#page" class="flex items-center min-h-11 text-[16px] font-medium text-ink no-underline">Международное сотрудничество</a></li>
-          </ul>
-      </div>
-    </div>
-  <div id="menu-2" data-mega-panel hidden class="absolute left-0 right-0 top-[100%] bg-white [border-top:1px_solid_#e3e9ef] [box-shadow:0_18px_40px_rgba(16,32,47,0.12)]">
-      <div class="max-w-[1200px] [margin:0_auto] [padding:32px_24px_36px] grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] gap-10">
-        <div>
-          <p class="[margin:0_0_8px] text-[13px] font-semibold tracking-[0.06em] uppercase text-[#5a6472]">Раздел</p>
-          <p class="[margin:0_0_12px] text-[24px] font-bold leading-[1.2]">Законы и рекомендации</p>
-          <p class="[margin:0_0_18px] text-[15px] leading-[1.55] text-[#4a5866]">Каталог модельных законодательных актов и рекомендаций с комментариями.</p>
-          <a href="#documents" class="text-[15px] font-semibold no-underline inline-flex items-center gap-[6px] min-h-11">Перейти в раздел
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
-          </a>
-        </div>
-        <ul class="list-none m-0 pt-0 pr-0 pb-0 flex flex-col gap-[2px] [border-left:1px_solid_#e3e9ef] pl-7">
-            <li><a href="#page" class="flex items-center min-h-11 text-[16px] font-medium text-ink no-underline">Каталог модельных актов</a></li>
-            <li><a href="#page" class="flex items-center min-h-11 text-[16px] font-medium text-ink no-underline">Рекомендации</a></li>
-            <li><a href="#page" class="flex items-center min-h-11 text-[16px] font-medium text-ink no-underline">Комментарии</a></li>
           </ul>
       </div>
     </div>
@@ -219,11 +212,12 @@
       <ul class="list-none m-0 p-0">
         <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#top" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Об организации<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
         <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#directions" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Деятельность<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
-        <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#documents" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Законы и рекомендации<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
+
         <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#documents" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Документы<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
         <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#directions" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">МИМРД<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
         <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#news" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Новости<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
         <li class="[border-bottom:1px_solid_#edf1f5]"><a href="#news" class="flex items-center justify-between min-h-[52px] text-[17px] font-medium text-ink no-underline">Медиа<span aria-hidden="true" class="text-[#8593a1]">›</span></a></li>
+        <li><a class="nav-link" href="#palace">Таврический дворец</a></li>
       </ul>
       <div class="flex gap-[10px] mt-4">
         <a href="#top" class="h-11 [padding:0_16px] flex items-center rounded-[8px] bg-ink text-white font-bold no-underline">RU</a>
@@ -235,387 +229,75 @@
 
 
 <main id="top">
-
-<!-- ============ HERO ============ -->
-<section class="hero relative h-[760px] overflow-hidden bg-navy text-white flex flex-col" data-carousel="hero" aria-labelledby="h1" aria-roledescription="карусель">
-  <div aria-hidden="true" data-slide data-active class="absolute inset-0 overflow-hidden [transition:opacity_900ms_ease]">
-      <img src="./assets/e3ed74e777f635c063598b9f321d1f5e.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
-    </div>
-  <div aria-hidden="true" data-slide class="absolute inset-0 overflow-hidden [transition:opacity_900ms_ease]">
-      <img src="./assets/239fa0ccbf8c4ae6be1bf2afd76e8b73.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
-    </div>
-  <div aria-hidden="true" data-slide class="absolute inset-0 overflow-hidden [transition:opacity_900ms_ease]">
-      <img src="./assets/7f5cfeca0bcb57130a39380ae416a85e.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
-    </div>
-  <div class="herofade absolute inset-0 [background:linear-gradient(90deg,_rgba(8,_30,_54,_0.92)_0%,_rgba(8,_30,_54,_0.82)_45%,_rgba(8,_30,_54,_0.55)_100%)]" aria-hidden="true"></div>
-  <div aria-hidden="true" class="absolute left-0 right-0 bottom-0 h-[160px] [background:linear-gradient(0deg,_rgba(8,_30,_54,_0.75)_0%,_rgba(8,_30,_54,_0)_100%)]"></div>
-  <div class="wrap relative [flex:1_1_auto] flex items-center w-full [padding:48px_48px_32px]">
-    <div class="max-w-[860px]">
-      <p class="[margin:0_0_24px] flex items-center gap-3 text-[15px] font-medium text-[#d6e2ee]">
-        <span aria-hidden="true" class="w-[10px] h-[10px] rounded-full bg-gold shrink-0"></span>
-        Межпарламентская Ассамблея государств — участников Содружества Независимых Государств
-      </p>
-      <h1 id="h1" class="h1 m-0 text-[68px] leading-[1.04] font-bold tracking-[-0.02em]">Межпарламентская Ассамблея СНГ</h1>
-      <p class="lead [margin:24px_0_0] text-[23px] leading-[1.45] text-[#e3ecf5] max-w-[680px]">Парламентский диалог и модельное законотворчество государств Содружества</p>
-      <div class="flex flex-wrap gap-3 mt-11">
-        <button type="button" data-search-mode="site" class="h-14 [padding:0_24px] [border:0] rounded-[10px] bg-white text-navy text-[16px] font-semibold flex items-center gap-[10px] cursor-pointer">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
-          Поиск по сайту
-        </button>
-        <button type="button" data-search-mode="docs" class="h-14 [padding:0_24px] [border:0] rounded-[10px] bg-gold text-navy text-[16px] font-semibold flex items-center gap-[10px] cursor-pointer">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path><path d="M14 3v5h5"></path><path d="M19 8v3"></path><circle cx="16.5" cy="16.5" r="3"></circle><path d="m18.8 18.8 2.2 2.2"></path></svg>
-          Поиск по базе документов
-        </button>
-        <a href="#en" lang="en" class="h-14 [padding:0_24px] [border:1.5px_solid_rgba(255,255,255,0.7)] rounded-[10px] bg-transparent text-white text-[16px] font-semibold flex items-center gap-[10px] no-underline">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>
-          English version
-        </a>
-      </div>
+<section class="hero-v2 text-white" id="palace" aria-labelledby="h1">
+  <div class="frame hero-inner">
+    <p class="hero-kicker">Парламентский диалог и модельное законотворчество государств Содружества</p>
+    <h1 id="h1">Межпарламентская Ассамблея государств — участников Содружества Независимых Государств</h1>
+    <div class="flex flex-wrap gap-3">
+      <a href="#news" class="hero-action bg-white text-navy"><img src="./assets-new/icon-news.svg" alt="" width="23" height="23" class="ui-icon"> Новости</a>
+      <button type="button" data-search-mode="docs" class="hero-action bg-gold text-navy"><img src="./assets-new/icon-doc-search.svg" alt="" width="20" height="20" class="ui-icon"> Поиск по базе документов</button>
+      <a href="#events" class="hero-action bg-navy text-white"><img src="./assets-new/icon-calendar.svg" alt="" width="22" height="22" class="ui-icon"> Мероприятия</a>
     </div>
   </div>
-  <div class="wrap relative w-full [padding:0_48px_32px] flex flex-wrap gap-[20px_40px] items-end justify-between">
-    <div class="flex flex-col gap-[10px] min-w-0">
-      <div class="flex items-center gap-1 flex-wrap">
-        <button type="button" aria-label="Предыдущий слайд" data-carousel-step="-1" class="w-11 h-11 rounded-full [border:1px_solid_rgba(255,255,255,0.5)] bg-transparent text-white cursor-pointer flex items-center justify-center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
-        <button type="button" aria-label="Слайд 1 из 3" aria-current="true" data-carousel-go="0" class="w-14 h-11 [border:0] [padding:0_6px] bg-none cursor-pointer flex items-center">
-            <span class="relative block w-full h-1 rounded-[2px] [background:rgba(255,255,255,0.35)] overflow-hidden">
-              <span data-slide-progress hidden class="heroprog absolute inset-0 bg-gold [transform-origin:left_center] [animation:heroprog_7000ms_linear_forwards]"></span>
-
-            </span>
-          </button>
-        <button type="button" aria-label="Слайд 2 из 3" aria-current="false" data-carousel-go="1" class="w-14 h-11 [border:0] [padding:0_6px] bg-none cursor-pointer flex items-center">
-            <span class="relative block w-full h-1 rounded-[2px] [background:rgba(255,255,255,0.35)] overflow-hidden">
-              <span data-slide-progress hidden class="heroprog absolute inset-0 bg-gold [transform-origin:left_center] [animation:heroprog_7000ms_linear_forwards]"></span>
-
-            </span>
-          </button>
-        <button type="button" aria-label="Слайд 3 из 3" aria-current="false" data-carousel-go="2" class="w-14 h-11 [border:0] [padding:0_6px] bg-none cursor-pointer flex items-center">
-            <span class="relative block w-full h-1 rounded-[2px] [background:rgba(255,255,255,0.35)] overflow-hidden">
-              <span data-slide-progress hidden class="heroprog absolute inset-0 bg-gold [transform-origin:left_center] [animation:heroprog_7000ms_linear_forwards]"></span>
-
-            </span>
-          </button>
-        <button type="button" aria-label="Следующий слайд" data-carousel-step="1" class="w-11 h-11 rounded-full [border:1px_solid_rgba(255,255,255,0.5)] bg-transparent text-white cursor-pointer flex items-center justify-center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></button>
-        <button type="button" aria-label="Остановить автопрокрутку" data-toggle-rotation="" class="w-11 h-11 ml-1 rounded-full [border:0] [background:rgba(255,255,255,0.14)] text-white cursor-pointer flex items-center justify-center">
-          <svg data-pause-icon aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
-          <svg data-play-icon hidden aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"></path></svg>
-        </button>
-        <span data-slide-number class="ml-3 text-[14px] font-semibold text-white tabular-nums">01 / 03</span>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-[14px]">
-      <div class="flex gap-2">
-        <a href="#tg" aria-label="Telegram" class="herosoc w-11 h-11 rounded-full flex items-center justify-center text-white bg-transparent [border:1px_solid_rgba(255,255,255,0.5)]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4.5 2.8 11.4c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.4c.6.4 1.4.1 1.6-.6L22.3 5.8c.2-.9-.6-1.6-1.3-1.3Z"></path><path d="m7.4 14.6 10-7.1-7.6 8.6"></path></svg></a>
-        <a href="#vk" aria-label="ВКонтакте" class="herosoc w-11 h-11 rounded-full flex items-center justify-center text-white bg-transparent [border:1px_solid_rgba(255,255,255,0.5)]"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"></rect><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" font-family="Golos Text, sans-serif">VK</text></svg></a>
-        <a href="#yt" aria-label="YouTube" class="herosoc w-11 h-11 rounded-full flex items-center justify-center text-white bg-transparent [border:1px_solid_rgba(255,255,255,0.5)]"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="m10 9.3 5 2.7-5 2.7z"></path></svg></a>
-        <a href="#rt" aria-label="Rutube" class="herosoc w-11 h-11 rounded-full flex items-center justify-center text-white bg-transparent [border:1px_solid_rgba(255,255,255,0.5)]"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"></rect><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Golos Text, sans-serif">R</text></svg></a>
-      </div>
-    </div>
-  </div>
-  <nav aria-label="Государства — участники МПА СНГ" class="relative [background:rgb(243,_246,_249)] text-ink [border-top:1px_solid_#dde5ec]">
-    <div class="wrap w-full [padding:0_48px] min-h-14 flex flex-wrap items-center gap-[4px_28px]">
-
-      <ul class="list-none m-0 p-0 [flex:1_1_auto] flex flex-wrap items-center justify-between gap-[0_20px]">
-        <li><a href="#az" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="5.34" fill="#0092bc"></rect><rect y="5.33" width="24" height="5.34" fill="#e4002b"></rect><rect y="10.66" width="24" height="5.34" fill="#00af66"></rect><circle cx="11.4" cy="8" r="1.9" fill="#ffffff"></circle><circle cx="11.9" cy="8" r="1.55" fill="#e4002b"></circle><circle cx="13.9" cy="8" r="0.7" fill="#ffffff"></circle><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Азербайджан<time data-zone="Asia/Baku" title="Время в Баку" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#am" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="5.34" fill="#d90012"></rect><rect y="5.33" width="24" height="5.34" fill="#0033a0"></rect><rect y="10.66" width="24" height="5.34" fill="#f2a800"></rect><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Армения<time data-zone="Asia/Yerevan" title="Время в Ереване" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#by" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="10.67" fill="#c8313e"></rect><rect y="10.67" width="24" height="5.33" fill="#4aa657"></rect><rect width="3.4" height="16" fill="#ffffff"></rect><path d="M1.7 1.5 2.9 3 1.7 4.5 0.5 3zM1.7 6.5 2.9 8 1.7 9.5 0.5 8zM1.7 11.5 2.9 13 1.7 14.5 0.5 13z" fill="#c8313e"></path><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Беларусь<time data-zone="Europe/Minsk" title="Время в Минске" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#kz" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="16" fill="#00afca"></rect><circle cx="12" cy="7" r="2.6" fill="#fec50c"></circle><path d="M8.5 11.2c2.2.9 4.8.9 7 0" stroke="#fec50c" stroke-width="0.9" fill="none"></path><rect x="1.4" y="1.5" width="1.1" height="13" fill="#fec50c" opacity="0.85"></rect><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Казахстан<time data-zone="Asia/Almaty" title="Время в Астане" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#kg" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="16" fill="#e8112d"></rect><circle cx="12" cy="8" r="4.4" fill="#ffef00"></circle><circle cx="12" cy="8" r="2.4" fill="#e8112d"></circle><path d="M10.2 7.4h3.6M10.2 8.6h3.6" stroke="#ffef00" stroke-width="0.5"></path><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Кыргызстан<time data-zone="Asia/Bishkek" title="Время в Бишкеке" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#ru" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="5.34" fill="#ffffff"></rect><rect y="5.33" width="24" height="5.34" fill="#0039a6"></rect><rect y="10.66" width="24" height="5.34" fill="#d52b1e"></rect><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Россия<time data-zone="Europe/Moscow" title="Время в Москве" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#tj" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="4.6" fill="#cc0000"></rect><rect y="4.57" width="24" height="6.86" fill="#ffffff"></rect><rect y="11.43" width="24" height="4.57" fill="#006600"></rect><path d="M10.4 8.6h3.2l-.4-1.6-.8.7-.8-1-.8 1-.8-.7z" fill="#f8c300"></path><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Таджикистан<time data-zone="Asia/Dushanbe" title="Время в Душанбе" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-        <li><a href="#uz" class="flex items-center gap-2 min-h-11 leading-[1] text-ink no-underline text-[14px] font-semibold"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" class="block shrink-0"><rect width="24" height="5.2" fill="#0099b5"></rect><rect y="5.2" width="24" height="0.6" fill="#ce1126"></rect><rect y="5.8" width="24" height="4.4" fill="#ffffff"></rect><rect y="10.2" width="24" height="0.6" fill="#ce1126"></rect><rect y="10.8" width="24" height="5.2" fill="#1eb53a"></rect><circle cx="4" cy="2.6" r="1.6" fill="#ffffff"></circle><circle cx="4.6" cy="2.4" r="1.4" fill="#0099b5"></circle><rect width="24" height="16" fill="none" stroke="rgba(10,37,64,0.18)"></rect></svg>Узбекистан<time data-zone="Asia/Tashkent" title="Время в Ташкенте" class="block text-[11px] leading-[1] font-medium text-[#4a5866] tabular-nums"></time></a></li>
-      </ul>
-    </div>
-  </nav>
 </section>
 
-<!-- ============ DIRECTIONS ============ -->
-<section class="sec [padding:96px_0_88px]" id="directions" aria-labelledby="dir-h">
+<section id="directions" class="directions-v2" aria-labelledby="dir-h">
   <h2 id="dir-h" class="sr-only">Направления работы</h2>
-  <div class="wrap w-full [padding:0_48px]">
+  <div class="frame direction-grid">
+    <a href="#documents" class="direction-link"><img src="./assets-new/icon-law.svg" alt=""><div><h3>Модельное законотворчество</h3><p>Модельные законы и рекомендации для сближения национального законодательства государств Содружества</p></div></a>
+    <a href="#news" class="direction-link"><img src="./assets-new/icon-elections.svg" alt=""><div><h3>Мониторинг</h3><p>Международные миссии наблюдения за выборами и референдумами, аналитика и мониторинг избирательных прав</p></div></a>
+    <a href="#events" class="direction-link"><img src="./assets-new/icon-dialog.svg" alt=""><div><h3>Пространство диалога</h3><p>Международные форумы, конференции, олимпиады и образовательные программы Ассамблеи</p></div></a>
+  </div>
+</section>
 
-    <div class="grid [grid-template-columns:repeat(auto-fit,_minmax(320px,_1fr))] gap-6">
-
-      <a href="#lawmaking" class="dircard relative overflow-hidden min-h-[440px] rounded-[24px] [background:#0a3f73] text-white no-underline flex flex-col [padding:44px_40px_48px]">
-        <span aria-hidden="true" class="absolute left-[-140px] top-[70px] w-[640px] h-[640px] rounded-full [background:#0b5592]"></span>
-        <span aria-hidden="true" class="absolute left-[-110px] top-[260px] w-[400px] h-[400px] rounded-full [background:#1468a8]"></span>
-        <span class="relative flex flex-col gap-[18px] [flex:1]">
-          <span class="text-[32px] font-bold leading-[1.18] tracking-[-0.01em]">Модельное законотворчество</span>
-          <span class="text-[18px] leading-[1.5] text-[#f2f7fc] max-w-[400px]">Модельные законы и рекомендации для сближения национального законодательства государств Содружества</span>
-          <span class="relative mt-[auto] [align-self:flex-start] pb-[6px]">
-            <span aria-hidden="true" class="absolute left-0 right-0 top-[6px] bottom-0 [border:2px_solid_#ffffff] rounded-[32px]"></span>
-            <span class="pill relative inline-flex items-center h-[60px] [padding:0_40px] [border:2px_solid_#ffffff] rounded-[32px] [background:#1468a8] text-[17px] font-bold tracking-[0.08em] uppercase [transition:transform_150ms_ease,_background_150ms_ease,_color_150ms_ease]">Подробнее</span>
-          </span>
-        </span>
-      </a>
-
-      <a href="#elections" class="dircard relative overflow-hidden min-h-[440px] rounded-[24px] bg-navy text-white no-underline flex flex-col [padding:44px_40px_48px]">
-        <span aria-hidden="true" class="absolute left-[-140px] top-[70px] w-[640px] h-[640px] rounded-full [background:#11365c]"></span>
-        <span aria-hidden="true" class="absolute left-[-110px] top-[260px] w-[400px] h-[400px] rounded-full [background:#1a4875]"></span>
-        <span class="relative flex flex-col gap-[18px] [flex:1]">
-
-          <span class="text-[32px] font-bold leading-[1.18] tracking-[-0.01em]">Наблюдение за выборами</span>
-          <span class="text-[18px] leading-[1.5] text-[#f2f7fc] max-w-[400px]">Международные миссии наблюдения за выборами и референдумами, аналитика и мониторинг избирательных прав</span>
-          <span class="relative mt-[auto] [align-self:flex-start] pb-[6px]">
-            <span aria-hidden="true" class="absolute left-0 right-0 top-[6px] bottom-0 [border:2px_solid_#ffffff] rounded-[32px]"></span>
-            <span class="pill relative inline-flex items-center h-[60px] [padding:0_40px] [border:2px_solid_#ffffff] rounded-[32px] [background:#1a4875] text-[17px] font-bold tracking-[0.08em] uppercase [transition:transform_150ms_ease,_background_150ms_ease,_color_150ms_ease]">Подробнее</span>
-          </span>
-        </span>
-      </a>
-
-      <a href="#projects" class="dircard relative overflow-hidden min-h-[440px] rounded-[24px] [background:#06535b] text-white no-underline flex flex-col [padding:44px_40px_48px]">
-        <span aria-hidden="true" class="absolute left-[-140px] top-[70px] w-[640px] h-[640px] rounded-full [background:#08656e]"></span>
-        <span aria-hidden="true" class="absolute left-[-110px] top-[260px] w-[400px] h-[400px] rounded-full [background:#0c7780]"></span>
-        <span class="relative flex flex-col gap-[18px] [flex:1]">
-          <span class="text-[32px] font-bold leading-[1.18] tracking-[-0.01em]">Проекты</span>
-          <span class="text-[18px] leading-[1.5] text-[#f2f7fc] max-w-[400px]">Международные форумы, конференции, олимпиады и образовательные программы Ассамблеи</span>
-          <span class="relative mt-[auto] [align-self:flex-start] pb-[6px]">
-            <span aria-hidden="true" class="absolute left-0 right-0 top-[6px] bottom-0 [border:2px_solid_#ffffff] rounded-[32px]"></span>
-            <span class="pill relative inline-flex items-center h-[60px] [padding:0_40px] [border:2px_solid_#ffffff] rounded-[32px] [background:#0c7780] text-[17px] font-bold tracking-[0.08em] uppercase [transition:transform_150ms_ease,_background_150ms_ease,_color_150ms_ease]">Подробнее</span>
-          </span>
-        </span>
-      </a>
-
+<section class="news-v2" id="news" aria-labelledby="news-h">
+  <div class="frame">
+    <div class="section-heading">
+      <h2 id="news-h">Новости</h2>
+      <a class="section-link" href="https://iacis.ru/novosti">Все новости <img src="./assets-new/icon-goto.svg" alt="" width="14" height="14" class="ui-icon"></a>
+    </div>
+    <div class="news-grid">
+      <article class="min-w-0">
+        <img src="./assets-new/news1.webp" alt="" width="318" height="180" class="news-image">
+        <time datetime="2026-10-26" class="news-date">26 октября</time>
+        <h3 class="cardtitle">Свыше 1500 участников ожидается на Невском международном экологическом конгрессе в 2027 году</h3>
+      </article>
+      <article class="min-w-0">
+        <img src="./assets-new/news2.webp" alt="" width="318" height="180" class="news-image">
+        <time datetime="2026-10-26" class="news-date">26 октября</time>
+        <h3 class="cardtitle">В Туркменистане состоялось 61-е пленарное заседание Межпарламентской Ассамблеи СНГ</h3>
+      </article>
+      <article class="min-w-0">
+        <img src="./assets-new/news3.webp" alt="" width="318" height="180" class="news-image">
+        <time datetime="2026-10-26" class="news-date">26 октября</time>
+        <h3 class="cardtitle">В МПА СНГ ценят вклад Межгосударственного фонда гуманитарного сотрудничества стран СНГ в развитие культурного диалога</h3>
+      </article>
+      <article class="min-w-0">
+        <img src="./assets-new/news4.webp" alt="" width="318" height="180" class="news-image">
+        <time datetime="2026-10-26" class="news-date">26 октября</time>
+        <h3 class="cardtitle">В Совете Федерации рассмотрели опыт МПА СНГ в противодействии вмешательства в электоральные процессы</h3>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============ ACTUAL: NEWS ============ -->
-<section class="sec [padding:88px_0_48px] [background:#f3f6f9]" id="news" aria-labelledby="news-h">
-  <div class="wrap w-full [padding:0_48px]">
-    <div class="flex items-baseline justify-between gap-4 flex-wrap mb-8">
-      <h2 id="news-h" class="h2 m-0 text-[36px] leading-[1.15] font-bold tracking-[-0.01em]">Новости</h2>
-      <a href="#news" class="text-[15px] font-semibold text-[#0a3f73] no-underline inline-flex items-center gap-2 min-h-11">Все новости <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg></a>
-    </div>
-
-    <div class="grid [grid-template-columns:repeat(auto-fit,_minmax(260px,_1fr))] gap-6">
-      <a href="#news" class="card flex flex-col bg-white rounded-[14px] overflow-hidden no-underline text-ink [border:1px_solid_#e1e8ee]">
-          <span class="relative block">
-            <img src="./assets/239fa0ccbf8c4ae6be1bf2afd76e8b73.jpg" alt="" class="w-full [aspect-ratio:16_/_9] object-cover block [background:#dde6ee]">
-            <span class="absolute left-[14px] top-[14px] text-[12px] font-bold tracking-[0.04em] uppercase [padding:6px_10px] rounded-[6px] bg-navy text-white [box-shadow:0_2px_6px_rgba(10,37,64,0.25)]">Наблюдение за выборами</span>
-          </span>
-          <span class="[padding:20px_20px_24px] flex flex-col gap-[10px]"><span class="text-[14px] text-[#5a6472]">26 октября 2026 года</span>
-            <span class="cardtitle text-[17px] font-semibold leading-[1.4] [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden">Наблюдатели от МПА СНГ вели мониторинг выборов в Сербии</span>
-          </span>
-        </a>
-      <a href="#news" class="card flex flex-col bg-white rounded-[14px] overflow-hidden no-underline text-ink [border:1px_solid_#e1e8ee]">
-          <span class="relative block">
-            <img src="./assets/290848de6df6ba70e0fbb2268bdecaf3.jpg" alt="" class="w-full [aspect-ratio:16_/_9] object-cover block [background:#dde6ee]">
-            <span class="absolute left-[14px] top-[14px] text-[12px] font-bold tracking-[0.04em] uppercase [padding:6px_10px] rounded-[6px] [background:#0A3F73] text-white [box-shadow:0_2px_6px_rgba(10,37,64,0.25)]">Законотворчество</span>
-          </span>
-          <span class="[padding:20px_20px_24px] flex flex-col gap-[10px]"><span class="text-[14px] text-[#5a6472]">23 октября 2026 года</span>
-            <span class="cardtitle text-[17px] font-semibold leading-[1.4] [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden">В СНГ разрабатывают Глоссарий в сфере искусственного интеллекта</span>
-          </span>
-        </a>
-      <a href="#news" class="card flex flex-col bg-white rounded-[14px] overflow-hidden no-underline text-ink [border:1px_solid_#e1e8ee]">
-          <span class="relative block">
-            <img src="./assets/7f5cfeca0bcb57130a39380ae416a85e.jpg" alt="" class="w-full [aspect-ratio:16_/_9] object-cover block [background:#dde6ee]">
-            <span class="absolute left-[14px] top-[14px] text-[12px] font-bold tracking-[0.04em] uppercase [padding:6px_10px] rounded-[6px] [background:#06535b] text-white [box-shadow:0_2px_6px_rgba(10,37,64,0.25)]">Мероприятия</span>
-          </span>
-          <span class="[padding:20px_20px_24px] flex flex-col gap-[10px]"><span class="text-[14px] text-[#5a6472]">23 октября 2026 года</span>
-            <span class="cardtitle text-[17px] font-semibold leading-[1.4] [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden">Парламентарии стран Содружества провели выездную встречу в Ломоносове</span>
-          </span>
-        </a>
-      <a href="#news" class="card flex flex-col bg-white rounded-[14px] overflow-hidden no-underline text-ink [border:1px_solid_#e1e8ee]">
-          <span class="relative block">
-            <img src="./assets/e3ed74e777f635c063598b9f321d1f5e.jpg" alt="" class="w-full [aspect-ratio:16_/_9] object-cover block [background:#dde6ee]">
-            <span class="absolute left-[14px] top-[14px] text-[12px] font-bold tracking-[0.04em] uppercase [padding:6px_10px] rounded-[6px] [background:#5a1f6b] text-white [box-shadow:0_2px_6px_rgba(10,37,64,0.25)]">Образование</span>
-          </span>
-          <span class="[padding:20px_20px_24px] flex flex-col gap-[10px]"><span class="text-[14px] text-[#5a6472]">23 октября 2026 года</span>
-            <span class="cardtitle text-[17px] font-semibold leading-[1.4] [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden">На форуме Ассоциации школ России и Беларуси рассказали о гуманитарной олимпиаде для школьников СНГ</span>
-          </span>
-        </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============ ACTUAL: EVENTS + BANNERS ============ -->
-<section class="sec [padding:48px_0_96px] [background:#f3f6f9]" id="events" aria-labelledby="ev-h">
-  <div class="wrap w-full [padding:0_48px] flex flex-wrap gap-6 items-stretch">
-
-    <div class="[flex:1_1_340px] min-w-0 bg-white rounded-[16px] [border:1px_solid_#e1e8ee] [padding:28px] flex flex-col">
-      <h3 id="ev-h" class="[margin:0_0_8px] text-[14px] font-bold tracking-[0.06em] uppercase text-[#4a5866]">События</h3>
-      <ul class="list-none m-0 p-0 flex flex-col">
-        <li class="[border-bottom:1px_solid_#edf1f5]">
-            <a href="#event" class="card flex gap-[18px] [padding:18px_0] no-underline text-ink">
-              <span class="shrink-0 w-16 h-[68px] rounded-[10px] bg-navy text-white flex flex-col items-center justify-center">
-                <span class="text-[26px] font-bold leading-[1]">28</span>
-                <span class="text-[13px] font-medium text-[#cfdbe7] mt-1">окт</span>
-              </span>
-              <span class="flex flex-col gap-[6px] min-w-0">
-                <span class="cardtitle text-[16px] font-semibold leading-[1.4]">Международный форум «Дни креативной экономики»</span>
-                <span class="text-[14px] text-[#5a6472] flex items-center gap-[6px]">
-                  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-                  <span>Таврический дворец, Санкт-Петербург</span>
-                </span>
-              </span>
-            </a>
-          </li>
-        <li class="[border-bottom:1px_solid_#edf1f5]">
-            <a href="#event" class="card flex gap-[18px] [padding:18px_0] no-underline text-ink">
-              <span class="shrink-0 w-16 h-[68px] rounded-[10px] bg-navy text-white flex flex-col items-center justify-center">
-                <span class="text-[26px] font-bold leading-[1]">05</span>
-                <span class="text-[13px] font-medium text-[#cfdbe7] mt-1">ноя</span>
-              </span>
-              <span class="flex flex-col gap-[6px] min-w-0">
-                <span class="cardtitle text-[16px] font-semibold leading-[1.4]">Заседание Экспертного совета по культуре при МПА СНГ</span>
-                <span class="text-[14px] text-[#5a6472] flex items-center gap-[6px]">
-                  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-                  <span>Таврический дворец, Санкт-Петербург</span>
-                </span>
-              </span>
-            </a>
-          </li>
-        <li class="[border-bottom:1px_solid_#edf1f5]">
-            <a href="#event" class="card flex gap-[18px] [padding:18px_0] no-underline text-ink">
-              <span class="shrink-0 w-16 h-[68px] rounded-[10px] bg-navy text-white flex flex-col items-center justify-center">
-                <span class="text-[26px] font-bold leading-[1]">19</span>
-                <span class="text-[13px] font-medium text-[#cfdbe7] mt-1">ноя</span>
-              </span>
-              <span class="flex flex-col gap-[6px] min-w-0">
-                <span class="cardtitle text-[16px] font-semibold leading-[1.4]">Заседания постоянных комиссий МПА СНГ</span>
-                <span class="text-[14px] text-[#5a6472] flex items-center gap-[6px]">
-                  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-                  <span>Таврический дворец, Санкт-Петербург</span>
-                </span>
-              </span>
-            </a>
-          </li>
-      </ul>
-      <a href="#events" class="mt-[auto] pt-5 text-[15px] font-semibold no-underline inline-flex items-center gap-[6px] min-h-11">Все события <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
-    </div>
-
-    <div class="[flex:2_1_560px] min-w-0 flex flex-col gap-6">
-      <div data-carousel="banners" aria-roledescription="карусель" aria-label="Анонсы" class="relative [flex:1_1_auto] min-h-[340px] grid rounded-[16px] overflow-hidden text-white">
-        <a href="#banner" data-slide data-active aria-hidden="false" tabindex="0" class="[grid-area:1_/_1] relative [transition:opacity_400ms_ease,_visibility_400ms] [background:#5a1f6b] [padding:40px_44px_76px] flex flex-col [justify-content:flex-end] gap-[14px] text-white no-underline overflow-hidden">
-            <span aria-hidden="true" class="absolute right-9 top-8 text-[92px] font-bold leading-[1] text-[rgba(255,255,255,0.14)] tracking-[-0.03em]">28–30</span>
-            <span class="relative [align-self:flex-start] shrink-0 text-[13px] font-bold tracking-[0.06em] uppercase [padding:6px_10px] rounded-[6px] [background:rgba(255,255,255,0.16)]">Международный форум</span>
-            <span class="relative text-[36px] font-bold leading-[1.15] max-w-[640px]">Дни креативной экономики</span>
-            <span class="relative text-[17px] leading-[1.5] text-[#e6eef6] max-w-[600px]">28–30 октября 2026 года. Парламентарии, эксперты и представители креативных индустрий государств Содружества.</span>
-            <span class="relative [align-self:flex-start] shrink-0 whitespace-nowrap mt-2 h-12 min-h-12 [padding:0_22px] rounded-[10px] bg-gold text-navy text-[15px] font-bold inline-flex items-center">Программа форума</span>
-          </a>
-        <a href="#banner" data-slide aria-hidden="true" tabindex="-1" class="[grid-area:1_/_1] relative [transition:opacity_400ms_ease,_visibility_400ms] [background:#0a5c8f] [padding:40px_44px_76px] flex flex-col [justify-content:flex-end] gap-[14px] text-white no-underline overflow-hidden">
-            <span aria-hidden="true" class="absolute right-9 top-8 text-[92px] font-bold leading-[1] text-[rgba(255,255,255,0.14)] tracking-[-0.03em]">МИМРД</span>
-            <span class="relative [align-self:flex-start] shrink-0 text-[13px] font-bold tracking-[0.06em] uppercase [padding:6px_10px] rounded-[6px] [background:rgba(255,255,255,0.16)]">Олимпиада</span>
-            <span class="relative text-[36px] font-bold leading-[1.15] max-w-[640px]">Избирательные системы стран мира</span>
-            <span class="relative text-[17px] leading-[1.5] text-[#e6eef6] max-w-[600px]">Олимпиада для студентов стран СНГ: подведены итоги, опубликованы списки победителей и призёров.</span>
-            <span class="relative [align-self:flex-start] shrink-0 whitespace-nowrap mt-2 h-12 min-h-12 [padding:0_22px] rounded-[10px] bg-gold text-navy text-[15px] font-bold inline-flex items-center">Итоги олимпиады</span>
-          </a>
-        <a href="#banner" data-slide aria-hidden="true" tabindex="-1" class="[grid-area:1_/_1] relative [transition:opacity_400ms_ease,_visibility_400ms] [background:#123a5e] [padding:40px_44px_76px] flex flex-col [justify-content:flex-end] gap-[14px] text-white no-underline overflow-hidden">
-            <span aria-hidden="true" class="absolute right-9 top-8 text-[92px] font-bold leading-[1] text-[rgba(255,255,255,0.14)] tracking-[-0.03em]">PRESS</span>
-            <span class="relative [align-self:flex-start] shrink-0 text-[13px] font-bold tracking-[0.06em] uppercase [padding:6px_10px] rounded-[6px] [background:rgba(255,255,255,0.16)]">Для СМИ</span>
-            <span class="relative text-[36px] font-bold leading-[1.15] max-w-[640px]">Аккредитация на мероприятия МПА СНГ</span>
-            <span class="relative text-[17px] leading-[1.5] text-[#e6eef6] max-w-[600px]">Открыта онлайн-аккредитация журналистов на заседания постоянных комиссий 19 ноября 2026 года.</span>
-            <span class="relative [align-self:flex-start] shrink-0 whitespace-nowrap mt-2 h-12 min-h-12 [padding:0_22px] rounded-[10px] bg-gold text-navy text-[15px] font-bold inline-flex items-center">Подать заявку</span>
-          </a>
-        <div class="absolute z-[2] left-11 bottom-[26px] flex gap-2 items-center">
-          <button type="button" aria-label="Баннер 1: Дни креативной экономики" aria-current="true" data-carousel-go="0" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
-              <span class="block h-1 w-6 rounded-[2px] bg-gold"></span>
-            </button>
-          <button type="button" aria-label="Баннер 2: Избирательные системы стран мира" aria-current="false" data-carousel-go="1" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
-              <span class="block h-1 w-6 rounded-[2px] [background:rgba(255,255,255,0.45)]"></span>
-            </button>
-          <button type="button" aria-label="Баннер 3: Аккредитация на мероприятия МПА СНГ" aria-current="false" data-carousel-go="2" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
-              <span class="block h-1 w-6 rounded-[2px] [background:rgba(255,255,255,0.45)]"></span>
-            </button>
-        </div>
-        <div class="absolute z-[2] right-6 bottom-[18px] flex gap-2">
-          <button type="button" aria-label="Предыдущий баннер" data-carousel-step="-1" class="w-11 h-11 rounded-full [border:1px_solid_rgba(255,255,255,0.5)] bg-transparent text-white cursor-pointer flex items-center justify-center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
-          <button type="button" aria-label="Следующий баннер" data-carousel-step="1" class="w-11 h-11 rounded-full [border:1px_solid_rgba(255,255,255,0.5)] bg-transparent text-white cursor-pointer flex items-center justify-center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-6">
-        <a href="#year" class="relative overflow-hidden [flex:1_1_260px] min-w-0 h-[100px] rounded-[12px] [background:#e4f3f5] [border:1px_solid_#cfe7eb] flex items-center gap-[14px] [padding:0_18px] no-underline text-ink">
-          <span aria-hidden="true" class="absolute right-[-40px] top-[-70px] w-[200px] h-[200px] rounded-full [background:#cfeaee]"></span>
-          <span aria-hidden="true" class="absolute right-[70px] bottom-[-46px] w-24 h-24 rounded-full [border:2px_solid_#b3dde3]"></span>
-          <span aria-hidden="true" class="absolute right-[34px] top-5 w-9 h-9">
-            <span class="absolute left-3 top-0 w-3 h-9 rounded-[3px] bg-white"></span>
-            <span class="absolute left-0 top-3 w-9 h-3 rounded-[3px] bg-white"></span>
-          </span>
-          <svg aria-hidden="true" viewBox="0 0 240 40" preserveAspectRatio="none" class="absolute right-0 bottom-[14px] w-[55%] h-[34px]"><path d="M0 26h70l8-14 10 26 12-34 9 22h131" fill="none" stroke="#7fc6d1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg>
-          <img src="./assets/ea5cd78d4ec43cd43285107dabe56045.svg" alt="" class="relative w-[52px] h-[52px] shrink-0">
-          <span class="relative flex flex-col gap-[2px]">
-            <span class="text-[13px] font-semibold text-accent">2026 год в СНГ</span>
-            <span class="text-[16px] font-bold leading-[1.25]">Год охраны здоровья</span>
-          </span>
-        </a>
-        <a href="#chair" class="relative overflow-hidden [flex:1_1_260px] min-w-0 h-[100px] rounded-[12px] [background:#e9f3eb] [border:1px_solid_#d3e6d7] flex items-center gap-[14px] [padding:0_18px] no-underline text-ink">
-          <span aria-hidden="true" class="absolute right-[-30px] top-[-40px] w-[150px] h-[150px] [background:#d4eadb]"></span>
-          <span aria-hidden="true" class="absolute right-[-30px] top-[-40px] w-[150px] h-[150px] [background:#d4eadb] [transform:rotate(45deg)]"></span>
-          <span aria-hidden="true" class="absolute right-[120px] bottom-[-34px] w-16 h-16 [border:2px_solid_#e2c368] [transform:rotate(22deg)]"></span>
-          <span aria-hidden="true" class="absolute right-[120px] bottom-[-34px] w-16 h-16 [border:2px_solid_#e2c368] [transform:rotate(67deg)]"></span>
-          <span aria-hidden="true" class="absolute right-[22px] top-[30px] w-10 h-10 rounded-full [border:2px_solid_#ffffff]"></span>
-          <span aria-hidden="true" class="absolute left-0 right-0 bottom-0 h-1 [background:#00843d]"></span>
-          <img src="./assets/a84d0dd30761375e9d7f698bd18a597c.png" alt="" class="relative w-[60px] h-[60px] shrink-0 object-contain">
-          <span class="relative flex flex-col gap-[2px]">
-            <span class="text-[13px] font-semibold text-[#0b6b37]">Председательство в СНГ</span>
-            <span class="text-[16px] font-bold leading-[1.25]">Туркменистан, 2026</span>
-          </span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============ NUMBERS ============ -->
-<section class="sec [padding:88px_0] bg-navy text-white" aria-labelledby="num-h">
-  <div data-stats class="wrap w-full [padding:0_48px]">
-    <h2 id="num-h" class="h2 [margin:0_0_44px] text-[36px] leading-[1.15] font-bold tracking-[-0.01em]">МПА СНГ в цифрах</h2>
-    <div class="grid [grid-template-columns:repeat(auto-fit,_minmax(240px,_1fr))] gap-0">
-      <div class="pr-7 pb-2 pl-0 [border-top:2px_solid_#ffd200] pt-6 mr-6">
-          <p class="m-0 text-[64px] font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="600">600</span>+</p>
-          <p class="[margin:14px_0_0] text-[17px] leading-[1.4] text-[#e3ecf5]">принятых модельных документов</p>
-          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
-        </div>
-      <div class="pr-7 pb-2 pl-0 [border-top:2px_solid_#ffd200] pt-6 mr-6">
-          <p class="m-0 text-[64px] font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="9">9</span></p>
-          <p class="[margin:14px_0_0] text-[17px] leading-[1.4] text-[#e3ecf5]">парламентских делегаций</p>
-          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
-        </div>
-      <div class="pr-7 pb-2 pl-0 [border-top:2px_solid_#ffd200] pt-6 mr-6">
-          <p class="m-0 text-[64px] font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="350">350</span>+</p>
-          <p class="[margin:14px_0_0] text-[17px] leading-[1.4] text-[#e3ecf5]">наблюдательных миссий</p>
-          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
-        </div>
-      <div class="pr-7 pb-2 pl-0 [border-top:2px_solid_#ffd200] pt-6 mr-6">
-          <p class="m-0 text-[64px] font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="40">40</span>+</p>
-          <p class="[margin:14px_0_0] text-[17px] leading-[1.4] text-[#e3ecf5]">партнёрских организаций</p>
-          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
-        </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DOCUMENTS ============ -->
-<section class="sec [padding:96px_0] [background:#f3f6f9]" id="documents" aria-labelledby="doc-h">
-  <div class="wrap w-full [padding:0_48px]">
-    <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
+<section class="documents-v2" id="documents" aria-labelledby="doc-h">
+  <div class="frame">
+    <div class="section-heading">
       <div>
         <p class="[margin:0_0_10px] text-[13px] font-bold tracking-[0.06em] uppercase text-[#0a3f73]">Электронный реестр</p>
         <h2 id="doc-h" class="h2 m-0 text-[36px] leading-[1.15] font-bold tracking-[-0.01em]">База модельного законодательства и документов</h2>
       </div>
-      <a href="#depository" class="text-[15px] font-semibold text-[#0a3f73] no-underline inline-flex items-center gap-2 min-h-11">Перейти в полный депозитарий <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg></a>
+      <a href="https://iacis.ru/baza_dokumentov" class="text-[15px] font-semibold text-[#0a3f73] no-underline inline-flex items-center gap-2 min-h-11">Перейти в полный депозитарий <img src="./assets-new/icon-goto.svg" alt="" width="14" height="14" class="ui-icon"></a>
     </div>
 
     <form id="document-search-form" role="search" class="bg-white rounded-[12px] [box-shadow:0_1px_3px_rgba(16,32,47,0.06)] [padding:24px] flex flex-col gap-[18px]">
-      <div class="flex flex-wrap gap-4">
+      <div class="document-search-row">
         <label for="dq" class="absolute w-[1px] h-[1px] overflow-hidden [clip:rect(0_0_0_0)]">Поиск по базе документов</label>
-        <div class="[flex:1_1_420px] min-w-0 h-[52px] flex items-center gap-3 [background:#f0f2f7] rounded-[6px] [padding:0_16px]">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5866" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <div class="flex-1 min-w-0 h-[52px] flex items-center gap-3 [background:#f0f2f7] rounded-[6px] [padding:0_16px]">
+          <img src="./assets-new/icon-search.svg" alt="" width="18" height="18" class="ui-icon">
           <input id="dq" type="search" placeholder="Поиск по каталогу модельных законов, кодексов и актов…" class="[flex:1] min-w-0 [border:0] [outline:none] bg-transparent text-[16px] text-ink">
         </div>
-        <label class="[flex:0_1_200px] min-w-[160px] relative">
-          <span class="absolute w-[1px] h-[1px] overflow-hidden [clip:rect(0_0_0_0)]">Статус</span>
-          <select name="status" class="w-full h-[52px] [border:0] rounded-[6px] [padding:0_14px] [background:#f0f2f7] text-[14px] font-medium text-ink"><option value="">Все статусы</option><option>Принят</option><option>Рекомендация</option><option>Новая редакция</option><option>В разработке</option></select>
-        </label>
-        <label class="[flex:0_1_230px] min-w-[180px] relative">
-          <span class="absolute w-[1px] h-[1px] overflow-hidden [clip:rect(0_0_0_0)]">Отрасль права</span>
-          <select name="field" class="w-full h-[52px] [border:0] rounded-[6px] [padding:0_14px] [background:#f0f2f7] text-[14px] font-medium text-ink"><option value="">Все отрасли права</option><option>Конституционное право</option><option>Экология и безопасность</option><option>Цифровая экономика</option><option>Социальная сфера</option></select>
-        </label>
         <button type="submit" class="h-[52px] [padding:0_28px] [border:0] rounded-[6px] [background:#0A3F73] text-white text-[16px] font-bold cursor-pointer">Найти</button>
       </div>
       <div class="flex flex-wrap gap-2 items-center">
@@ -632,12 +314,12 @@
     <div class="mt-6 bg-white rounded-[12px] [box-shadow:0_1px_3px_rgba(16,32,47,0.06)] overflow-hidden">
       <div class="[background:#eef0f5] [padding:0_24px] min-h-16 flex items-center justify-between gap-3 flex-wrap">
         <h3 class="m-0 text-[19px] font-semibold text-ink">Последние принятые акты</h3>
-        <span id="document-count" role="status" class="text-[13px] font-medium text-[#4a5866]">Показано 5 из 5 актов на странице</span>
+        <span id="document-count" role="status" class="sr-only">Показано 3 из 3 актов на странице</span>
       </div>
       <ul class="list-none m-0 p-0">
-        <li data-document id="document-1" data-status="Принят" data-field="Цифровая экономика" data-category="" class="bg-white [padding:24px] flex gap-4 items-start flex-wrap">
+        <li data-document id="document-1" data-status="Принят" data-field="Цифровая экономика" data-category="" class="document-row bg-white">
             <span aria-hidden="true" class="w-10 h-10 shrink-0 rounded-[4px] [background:#cfe4f7] text-[#0a3f73] flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
+              <img src="./assets-new/icon-document.svg" alt="" width="18" height="18" class="ui-icon">
             </span>
             <div class="[flex:1_1_480px] min-w-0 flex flex-col gap-[6px]">
               <div class="flex flex-wrap items-center gap-2">
@@ -650,17 +332,17 @@
             </div>
             <div class="flex items-center gap-2 [align-self:center]">
               <a href="#pdf" class="h-8 [padding:0_12px] rounded-[4px] [background:#eef0f5] text-[#0a3f73] text-[13px] font-bold no-underline inline-flex items-center gap-2 min-w-11">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"></rect><path d="M3 7v12a2 2 0 0 0 2 2h12"></path><path d="M10 12V8h1.5a1.5 1.5 0 0 1 0 3H10"></path></svg>
-                PDF (1.2 MB)
+                <img src="./assets-new/icon-pdf.svg" alt="" width="18" height="18" class="ui-icon">
+                PDF
               </a>
               <a href="#view" aria-label="Просмотреть: Модельный закон «О правовом регулировании систем искусственного интеллекта»" class="w-11 h-11 rounded-[6px] text-[#33475b] inline-flex items-center justify-center">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <img src="./assets-new/icon-eye.svg" alt="" width="18" height="18" class="ui-icon">
               </a>
             </div>
           </li>
-        <li data-document id="document-2" data-status="Принят" data-field="Экология и безопасность" data-category="Модельные кодексы" class="[background:#fafbfd] [padding:24px] flex gap-4 items-start flex-wrap">
+        <li data-document id="document-2" data-status="Принят" data-field="Экология и безопасность" data-category="Модельные кодексы" class="document-row bg-[#f7f8fa]">
             <span aria-hidden="true" class="w-10 h-10 shrink-0 rounded-[4px] [background:#cfe4f7] text-[#0a3f73] flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
+              <img src="./assets-new/icon-document.svg" alt="" width="18" height="18" class="ui-icon">
             </span>
             <div class="[flex:1_1_480px] min-w-0 flex flex-col gap-[6px]">
               <div class="flex flex-wrap items-center gap-2">
@@ -673,17 +355,17 @@
             </div>
             <div class="flex items-center gap-2 [align-self:center]">
               <a href="#pdf" class="h-8 [padding:0_12px] rounded-[4px] [background:#eef0f5] text-[#0a3f73] text-[13px] font-bold no-underline inline-flex items-center gap-2 min-w-11">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"></rect><path d="M3 7v12a2 2 0 0 0 2 2h12"></path><path d="M10 12V8h1.5a1.5 1.5 0 0 1 0 3H10"></path></svg>
-                PDF (2.8 MB)
+                <img src="./assets-new/icon-pdf.svg" alt="" width="18" height="18" class="ui-icon">
+                PDF
               </a>
               <a href="#view" aria-label="Просмотреть: Модельный экологический кодекс государств — участников СНГ (новая редакция)" class="w-11 h-11 rounded-[6px] text-[#33475b] inline-flex items-center justify-center">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <img src="./assets-new/icon-eye.svg" alt="" width="18" height="18" class="ui-icon">
               </a>
             </div>
           </li>
-        <li data-document id="document-3" data-status="Рекомендация" data-field="" data-category="Рекомендации" class="bg-white [padding:24px] flex gap-4 items-start flex-wrap">
+        <li data-document id="document-3" data-status="Рекомендация" data-field="" data-category="Рекомендации" class="document-row bg-white">
             <span aria-hidden="true" class="w-10 h-10 shrink-0 rounded-[4px] [background:#cfe4f7] text-[#0a3f73] flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
+              <img src="./assets-new/icon-document.svg" alt="" width="18" height="18" class="ui-icon">
             </span>
             <div class="[flex:1_1_480px] min-w-0 flex flex-col gap-[6px]">
               <div class="flex flex-wrap items-center gap-2">
@@ -696,57 +378,11 @@
             </div>
             <div class="flex items-center gap-2 [align-self:center]">
               <a href="#pdf" class="h-8 [padding:0_12px] rounded-[4px] [background:#eef0f5] text-[#0a3f73] text-[13px] font-bold no-underline inline-flex items-center gap-2 min-w-11">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"></rect><path d="M3 7v12a2 2 0 0 0 2 2h12"></path><path d="M10 12V8h1.5a1.5 1.5 0 0 1 0 3H10"></path></svg>
-                PDF (840 KB)
+                <img src="./assets-new/icon-pdf.svg" alt="" width="18" height="18" class="ui-icon">
+                PDF
               </a>
               <a href="#view" aria-label="Просмотреть: Рекомендации по гармонизации законодательства в сфере трансграничного туризма" class="w-11 h-11 rounded-[6px] text-[#33475b] inline-flex items-center justify-center">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              </a>
-            </div>
-          </li>
-        <li data-document id="document-4" data-status="Принят" data-field="Цифровая экономика" data-category="Словари и глоссарии" class="[background:#fafbfd] [padding:24px] flex gap-4 items-start flex-wrap">
-            <span aria-hidden="true" class="w-10 h-10 shrink-0 rounded-[4px] [background:#cfe4f7] text-[#0a3f73] flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
-            </span>
-            <div class="[flex:1_1_480px] min-w-0 flex flex-col gap-[6px]">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[12px] font-bold [padding:3px_8px] rounded-[3px] [background:#e6e9f0] text-[#33475b]">№ 57-14</span>
-                <span class="text-[12px] font-bold [padding:3px_8px] rounded-[3px] [background:#e3f6ea] text-[#13703a]">Принят</span>
-                <span class="text-[14px] text-[#4a5866]">Пленарное заседание от 17.11.2025 г.</span>
-              </div>
-              <a href="#doc" class="cardlink text-[20px] font-medium leading-[1.35] text-ink no-underline">Глоссарий терминов в сфере цифровой идентификации и кибербезопасности</a>
-              <span class="text-[14px] leading-[1.5] text-[#4a5866]">Унифицированный межъязыковой справочник юридических дефиниций и протоколов верификации.</span>
-            </div>
-            <div class="flex items-center gap-2 [align-self:center]">
-              <a href="#pdf" class="h-8 [padding:0_12px] rounded-[4px] [background:#eef0f5] text-[#0a3f73] text-[13px] font-bold no-underline inline-flex items-center gap-2 min-w-11">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"></rect><path d="M3 7v12a2 2 0 0 0 2 2h12"></path><path d="M10 12V8h1.5a1.5 1.5 0 0 1 0 3H10"></path></svg>
-                PDF (1.5 MB)
-              </a>
-              <a href="#view" aria-label="Просмотреть: Глоссарий терминов в сфере цифровой идентификации и кибербезопасности" class="w-11 h-11 rounded-[6px] text-[#33475b] inline-flex items-center justify-center">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              </a>
-            </div>
-          </li>
-        <li data-document id="document-5" data-status="Принят" data-field="Цифровая экономика" data-category="" class="bg-white [padding:24px] flex gap-4 items-start flex-wrap">
-            <span aria-hidden="true" class="w-10 h-10 shrink-0 rounded-[4px] [background:#cfe4f7] text-[#0a3f73] flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
-            </span>
-            <div class="[flex:1_1_480px] min-w-0 flex flex-col gap-[6px]">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[12px] font-bold [padding:3px_8px] rounded-[3px] [background:#e6e9f0] text-[#33475b]">№ 57-08</span>
-                <span class="text-[12px] font-bold [padding:3px_8px] rounded-[3px] [background:#e3f6ea] text-[#13703a]">Принят</span>
-                <span class="text-[14px] text-[#4a5866]">Пленарное заседание от 17.11.2025 г.</span>
-              </div>
-              <a href="#doc" class="cardlink text-[20px] font-medium leading-[1.35] text-ink no-underline">Модельный закон «О противодействии использованию криптовалют в незаконных целях»</a>
-              <span class="text-[14px] leading-[1.5] text-[#4a5866]">Механизмы финансового мониторинга транзакций цифровых активов и межгосударственного правоприменения.</span>
-            </div>
-            <div class="flex items-center gap-2 [align-self:center]">
-              <a href="#pdf" class="h-8 [padding:0_12px] rounded-[4px] [background:#eef0f5] text-[#0a3f73] text-[13px] font-bold no-underline inline-flex items-center gap-2 min-w-11">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"></rect><path d="M3 7v12a2 2 0 0 0 2 2h12"></path><path d="M10 12V8h1.5a1.5 1.5 0 0 1 0 3H10"></path></svg>
-                PDF (980 KB)
-              </a>
-              <a href="#view" aria-label="Просмотреть: Модельный закон «О противодействии использованию криптовалют в незаконных целях»" class="w-11 h-11 rounded-[6px] text-[#33475b] inline-flex items-center justify-center">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <img src="./assets-new/icon-eye.svg" alt="" width="18" height="18" class="ui-icon">
               </a>
             </div>
           </li>
@@ -754,62 +390,132 @@
     </div>
   </div>
 </section>
-
-<!-- ============ PROJECTS ============ -->
-<section class="sec relative overflow-hidden [padding:96px_0] bg-white text-ink" id="projects" aria-labelledby="pr-h">
-  <div class="wrap relative w-full [padding:0_48px]">
-    <div class="flex items-baseline justify-between gap-4 flex-wrap mb-9">
-      <h2 id="pr-h" class="h2 m-0 text-[36px] leading-[1.15] font-bold tracking-[-0.01em] text-ink">Проекты</h2>
-      <a href="#projects" class="text-[15px] font-semibold text-[#0a3f73] no-underline inline-flex items-center gap-2 min-h-11">Все проекты <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg></a>
+<section id="events" class="events-v2" aria-labelledby="ev-h">
+  <div class="frame events-grid">
+    <div class="event-list">
+      <h2 id="ev-h">Анонсы</h2>
+      <ul class="m-0 p-0 list-none">
+        <li class="event-item">
+          <div class="event-date"><strong>28</strong><span>окт</span></div>
+          <div><h3 class="cardtitle">Международная научно-практическая конференция «Национальные библиотеки стран СНГ: история, современность, перспективы» (организатор: Президентская библиотека имени Б. Н. Ельцина)</h3><p>Таврический дворец, Санкт-Петербург</p></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date"><strong>05</strong><span>ноя</span></div>
+          <div><h3 class="cardtitle">Конференция, посвященная 260-летию со дня рождения писателя и историка Н. М. Карамзина</h3><p>Таврический дворец, Санкт-Петербург</p></div>
+        </li>
+        <li class="event-item">
+          <div class="event-date"><strong>19</strong><span>ноя</span></div>
+          <div><h3 class="cardtitle">Международная научная конференция «Таврические чтения – 2026»</h3><p>Таврический дворец, Санкт-Петербург</p></div>
+        </li>
+      </ul>
+      <a class="section-link" href="https://iacis.ru/meropriyatiya/meropriyatiya_mpa_sng">Все события <img src="./assets-new/icon-arrow.svg" alt="" width="13" height="13" class="ui-icon"></a>
     </div>
-    <div class="grid [grid-template-columns:repeat(auto-fit,_minmax(260px,_1fr))] gap-6">
-      <a href="#project" class="prcard relative overflow-hidden flex flex-col [background:#eef4f9] rounded-[16px] [padding:16px_16px_28px] no-underline text-ink [border:1px_solid_#dde5ec] [transition:transform_200ms_ease]">
-          <span aria-hidden="true" class="absolute left-[-120px] bottom-[-180px] w-[420px] h-[420px] rounded-full [background:rgba(10,63,115,0.05)]"></span>
-          <span aria-hidden="true" class="absolute right-[-160px] top-[120px] w-[380px] h-[200px] rounded-[100px] [background:rgba(0,104,166,0.10)] [transform:rotate(-24deg)]"></span>
-          <img src="./assets/b263eaedf3460a8536a2c79a031146f5.jpg" alt="" class="relative w-full [aspect-ratio:16_/_10] object-cover block rounded-[10px] bg-white">
-          <span class="relative [padding:24px_8px_0] flex flex-col gap-[14px] [flex:1]">
-            <span class="text-[22px] font-bold leading-[1.3] tracking-[-0.005em]">Журнал «Диалог: политика, право, экономика»</span>
-            <span class="text-[15px] leading-[1.55] text-[#4a5866]">Научно-аналитический журнал Ассамблеи о праве, политике и экономике Содружества.</span>
-          </span>
-        </a>
-      <a href="#project" class="prcard relative overflow-hidden flex flex-col [background:#ecf4f3] rounded-[16px] [padding:16px_16px_28px] no-underline text-ink [border:1px_solid_#dde5ec] [transition:transform_200ms_ease]">
-          <span aria-hidden="true" class="absolute left-[-120px] bottom-[-180px] w-[420px] h-[420px] rounded-full [background:rgba(10,63,115,0.05)]"></span>
-          <span aria-hidden="true" class="absolute right-[-160px] top-[120px] w-[380px] h-[200px] rounded-[100px] [background:rgba(6,83,91,0.10)] [transform:rotate(-24deg)]"></span>
-          <img src="./assets/cab04aed7ff569c4c980af155b138e32.jpg" alt="" class="relative w-full [aspect-ratio:16_/_10] object-cover block rounded-[10px] bg-white">
-          <span class="relative [padding:24px_8px_0] flex flex-col gap-[14px] [flex:1]">
-            <span class="text-[22px] font-bold leading-[1.3] tracking-[-0.005em]">Форум «Устойчивое развитие горных территорий»</span>
-            <span class="text-[15px] leading-[1.55] text-[#4a5866]">Международная площадка по развитию горных регионов государств СНГ.</span>
-          </span>
-        </a>
-      <a href="#project" class="prcard relative overflow-hidden flex flex-col [background:#f2eff6] rounded-[16px] [padding:16px_16px_28px] no-underline text-ink [border:1px_solid_#dde5ec] [transition:transform_200ms_ease]">
-          <span aria-hidden="true" class="absolute left-[-120px] bottom-[-180px] w-[420px] h-[420px] rounded-full [background:rgba(10,63,115,0.05)]"></span>
-          <span aria-hidden="true" class="absolute right-[-160px] top-[120px] w-[380px] h-[200px] rounded-[100px] [background:rgba(90,31,107,0.09)] [transform:rotate(-24deg)]"></span>
-          <img src="./assets/8463eb4b1ffb99f0aba33d4558e79639.jpg" alt="" class="relative w-full [aspect-ratio:16_/_10] object-cover block rounded-[10px] bg-white">
-          <span class="relative [padding:24px_8px_0] flex flex-col gap-[14px] [flex:1]">
-            <span class="text-[22px] font-bold leading-[1.3] tracking-[-0.005em]">Международная олимпиада для школьников стран СНГ</span>
-            <span class="text-[15px] leading-[1.55] text-[#4a5866]">Олимпиада по гуманитарным и общественным наукам для школьников Содружества.</span>
-          </span>
-        </a>
-      <a href="#project" class="prcard relative overflow-hidden flex flex-col [background:#eef4f9] rounded-[16px] [padding:16px_16px_28px] no-underline text-ink [border:1px_solid_#dde5ec] [transition:transform_200ms_ease]">
-          <span aria-hidden="true" class="absolute left-[-120px] bottom-[-180px] w-[420px] h-[420px] rounded-full [background:rgba(10,63,115,0.05)]"></span>
-          <span aria-hidden="true" class="absolute right-[-160px] top-[120px] w-[380px] h-[200px] rounded-[100px] [background:rgba(0,104,166,0.10)] [transform:rotate(-24deg)]"></span>
-          <img src="./assets/1f84d3e686af24b887d2544b41df2a2f.jpg" alt="" class="relative w-full [aspect-ratio:16_/_10] object-cover block rounded-[10px] bg-white">
-          <span class="relative [padding:24px_8px_0] flex flex-col gap-[14px] [flex:1]">
-            <span class="text-[22px] font-bold leading-[1.3] tracking-[-0.005em]">Конгресс «Интеллектуальный код Содружества»</span>
-            <span class="text-[15px] leading-[1.55] text-[#4a5866]">Научно-образовательный конгресс «Образование 4.0: интеграция науки, технологий и творчества».</span>
-          </span>
-        </a>
-    </div>
+    <div class="min-w-0 flex flex-col gap-6">
+      <div data-carousel="banners" data-initial-slide="2" aria-roledescription="карусель" aria-label="Анонсы" class="relative [flex:1_1_auto] announcement-carousel grid rounded-[12px] overflow-hidden text-white">
+        <a href="#banner" data-slide aria-hidden="true" tabindex="-1" class="[grid-area:1_/_1] relative [transition:opacity_400ms_ease,_visibility_400ms] [background:#5a1f6b] [padding:40px_44px_76px] flex flex-col [justify-content:center] gap-[14px] text-white no-underline overflow-hidden">
+            <span aria-hidden="true" class="absolute right-9 top-8 text-[92px] font-bold leading-[1] text-[rgba(255,255,255,0.14)] tracking-[-0.03em]">28–30</span>
+            <span class="relative [align-self:flex-start] shrink-0 text-[13px] font-bold tracking-[0.06em] uppercase [padding:6px_10px] rounded-[6px] [background:rgba(255,255,255,0.16)]">Международный форум</span>
+            <span class="relative announcement-title">Дни креативной экономики</span>
+            <span class="relative text-[17px] leading-[1.5] text-[#e6eef6] max-w-[600px]">28–30 октября 2026 года. Парламентарии, эксперты и представители креативных индустрий государств Содружества.</span>
+            <span class="relative [align-self:flex-start] shrink-0 whitespace-nowrap mt-2 h-12 min-h-12 [padding:0_22px] rounded-[10px] bg-gold text-navy text-[15px] font-bold inline-flex items-center">Программа форума</span>
+          </a>
+        <a href="#banner" data-slide aria-hidden="true" tabindex="-1" class="[grid-area:1_/_1] relative [transition:opacity_400ms_ease,_visibility_400ms] [background:#0a5c8f] [padding:40px_44px_76px] flex flex-col [justify-content:center] gap-[14px] text-white no-underline overflow-hidden">
+            <span aria-hidden="true" class="absolute right-9 top-8 text-[92px] font-bold leading-[1] text-[rgba(255,255,255,0.14)] tracking-[-0.03em]">МИМРД</span>
+            <span class="relative [align-self:flex-start] shrink-0 text-[13px] font-bold tracking-[0.06em] uppercase [padding:6px_10px] rounded-[6px] [background:rgba(255,255,255,0.16)]">Олимпиада</span>
+            <span class="relative announcement-title">Избирательные системы стран мира</span>
+            <span class="relative text-[17px] leading-[1.5] text-[#e6eef6] max-w-[600px]">Олимпиада для студентов стран СНГ: подведены итоги, опубликованы списки победителей и призёров.</span>
+            <span class="relative [align-self:flex-start] shrink-0 whitespace-nowrap mt-2 h-12 min-h-12 [padding:0_22px] rounded-[10px] bg-gold text-navy text-[15px] font-bold inline-flex items-center">Итоги олимпиады</span>
+          </a>
+        <a href="https://iacis.ru/meropriyatiya/akkreditatciya_smi" data-slide data-active aria-hidden="false" tabindex="0" class="[grid-area:1_/_1] relative [transition:opacity_400ms_ease,_visibility_400ms] [background:#123a5e] [padding:40px_44px_76px] flex flex-col [justify-content:center] gap-[14px] text-white no-underline overflow-hidden">
+            <span aria-hidden="true" class="absolute right-9 top-8 text-[92px] font-bold leading-[1] text-[rgba(255,255,255,0.14)] tracking-[-0.03em]">PRESS</span>
+            <span class="relative [align-self:flex-start] shrink-0 text-[13px] font-bold tracking-[0.06em] uppercase [padding:6px_10px] rounded-[6px] [background:rgba(255,255,255,0.16)]">Для СМИ</span>
+            <span class="relative announcement-title">Аккредитация на мероприятия МПА СНГ</span>
+            <span class="relative text-[17px] leading-[1.5] text-[#e6eef6] max-w-[600px]">Открыта онлайн-аккредитация журналистов на заседания постоянных комиссий 19 ноября 2026 года.</span>
+            <span class="relative [align-self:flex-start] shrink-0 whitespace-nowrap mt-2 h-12 min-h-12 [padding:0_22px] rounded-[10px] bg-gold text-navy text-[15px] font-bold inline-flex items-center">Подать заявку</span>
+          </a>
+        <div class="absolute z-[2] left-11 bottom-[26px] flex gap-2 items-center">
+          <button type="button" aria-label="Баннер 1: Дни креативной экономики" aria-current="false" data-carousel-go="0" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
+              <span class="block h-1 w-6 rounded-[2px] bg-gold"></span>
+            </button>
+          <button type="button" aria-label="Баннер 2: Избирательные системы стран мира" aria-current="false" data-carousel-go="1" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
+              <span class="block h-1 w-6 rounded-[2px] [background:rgba(255,255,255,0.45)]"></span>
+            </button>
+          <button type="button" aria-label="Баннер 3: Аккредитация на мероприятия МПА СНГ" aria-current="true" data-carousel-go="2" class="w-7 h-7 [border:0] p-0 bg-none cursor-pointer flex items-center justify-center">
+              <span class="block h-1 w-6 rounded-[2px] [background:rgba(255,255,255,0.45)]"></span>
+            </button>
+        </div>
+        <div class="absolute z-[2] right-6 bottom-[18px] flex gap-2">
+          <button type="button" aria-label="Предыдущий баннер" data-carousel-step="-1" class="w-11 h-11 rounded-full [border:1px_solid_rgba(255,255,255,0.5)] bg-transparent text-white cursor-pointer flex items-center justify-center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+          <button type="button" aria-label="Следующий баннер" data-carousel-step="1" class="w-11 h-11 rounded-full [border:1px_solid_rgba(255,255,255,0.5)] bg-transparent text-white cursor-pointer flex items-center justify-center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></button>
+        </div>
+      </div>
 
+      <div class="initiative-grid">
+        <a href="#year" class="initiative initiative-health">
+          <img src="./assets-new/logo.webp" alt="" width="54" height="54">
+          <span><small>2026 год в СНГ</small><strong>Год охраны здоровья</strong></span>
+        </a>
+        <a href="#chair" class="initiative initiative-chair">
+          <img src="./assets-new/turkmen-logo.webp" alt="" width="54" height="54">
+          <span><small>Председательство в СНГ</small><strong>Туркменистан, 2026</strong></span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
-</main><footer class="bg-navy text-[#c9d6e3]">
-  <div class="wrap w-full [padding:56px_48px_32px]">
+<section class="stats-v2 bg-navy text-white" aria-labelledby="num-h">
+  <div data-stats class="frame">
+    <h2 id="num-h" class="h2 [margin:0_0_44px] text-[36px] leading-[1.15] font-bold tracking-[-0.01em]">МПА СНГ в цифрах</h2>
+    <div class="stats-grid">
+      <div class="pr-7 pb-2 pl-0 [border-top:4px_solid_#ffd200] pt-6">
+          <p class="m-0 stat-number font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="600">600</span>+</p>
+          <p class="[margin:14px_0_0] max-w-[210px] text-[17px] leading-[1.4] text-[#e3ecf5]">принятых модельных документов</p>
+          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
+        </div>
+      <div class="pr-7 pb-2 pl-0 [border-top:4px_solid_#ffd200] pt-6">
+          <p class="m-0 stat-number font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="9">9</span></p>
+          <p class="[margin:14px_0_0] max-w-[210px] text-[17px] leading-[1.4] text-[#e3ecf5]">парламентских делегаций</p>
+          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
+        </div>
+      <div class="pr-7 pb-2 pl-0 [border-top:4px_solid_#ffd200] pt-6">
+          <p class="m-0 stat-number font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="350">350</span>+</p>
+          <p class="[margin:14px_0_0] max-w-[210px] text-[17px] leading-[1.4] text-[#e3ecf5]">наблюдательных миссий</p>
+          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
+        </div>
+      <div class="pr-7 pb-2 pl-0 [border-top:4px_solid_#ffd200] pt-6">
+          <p class="m-0 stat-number font-bold leading-[1] tracking-[-0.02em] tabular-nums"><span data-counter="40">40</span>+</p>
+          <p class="[margin:14px_0_0] max-w-[210px] text-[17px] leading-[1.4] text-[#e3ecf5]">партнёрских организаций</p>
+          <p class="[margin:10px_0_0] text-[13px] text-[#a9bdd1]">по состоянию на 01.07.2026</p>
+        </div>
+    </div>
+  </div>
+</section>
+<section id="projects" class="projects-v2" aria-labelledby="pr-h">
+  <div class="frame">
+    <h2 id="pr-h" class="sr-only">Проекты</h2>
+    <ul id="project-list" class="project-list" tabindex="0" aria-label="Карточки проектов">
+      <li class="project-card" id="project-1" tabindex="-1"><img src="./assets-new/banner-1.webp" alt="Журнал «Диалог: политика, право, экономика»" width="271" height="196" loading="lazy"></li>
+      <li class="project-card" id="project-2" tabindex="-1"><img src="./assets-new/banner-2.webp" alt="Форум «Устойчивое развитие горных территорий»" width="271" height="196" loading="lazy"></li>
+      <li class="project-card" id="project-3" tabindex="-1"><img src="./assets-new/banner-3.webp" alt="Конференция «Русский язык — основа интеграционного диалога в регионе СНГ»" width="271" height="196" loading="lazy"></li>
+      <li class="project-card" id="project-4" tabindex="-1"><img src="./assets-new/banner-4.webp" alt="Конференция «Н. М. Карамзин: путь через столетия»" width="271" height="196" loading="lazy"></li>
+    </ul>
+    <div class="project-dots" role="group" aria-label="Выбор проекта">
+      <button type="button" data-project="1" aria-controls="project-1" aria-label="Журнал «Диалог: политика, право, экономика»" aria-current="true"><span></span></button>
+      <button type="button" data-project="2" aria-controls="project-2" aria-label="Форум «Устойчивое развитие горных территорий»" aria-current="false"><span></span></button>
+      <button type="button" data-project="3" aria-controls="project-3" aria-label="Конференция «Русский язык — основа интеграционного диалога в регионе СНГ»" aria-current="false"><span></span></button>
+      <button type="button" data-project="4" aria-controls="project-4" aria-label="Конференция «Н. М. Карамзин: путь через столетия»" aria-current="false"><span></span></button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="bg-navy text-[#c9d6e3]">
+  <div class="frame footer-inner">
     <div class="flex flex-wrap gap-[32px_64px] justify-between items-start">
       <div class="[flex:1_1_420px] max-w-[560px] flex flex-col gap-[18px]">
         <a href="#top" aria-label="МПА СНГ — на главную" class="flex items-center gap-3">
-          <img src="./assets/ea5cd78d4ec43cd43285107dabe56045.svg" alt="" class="w-[52px] h-[52px]">
+          <img src="./assets-new/logo.webp" alt="" class="w-[52px] h-[52px]">
           <img src="./assets/8608defb2ce4c25db9352eb060e27a18.svg" alt="Межпарламентская Ассамблея государств — участников Содружества Независимых Государств" class="h-10 w-[auto]">
         </a>
         <p class="m-0 text-[15px] leading-[1.6]">Межпарламентская Ассамблея государств — участников СНГ — межгосударственный орган парламентского сотрудничества Содружества. Разрабатывает модельное законодательство и наблюдает за выборами.</p>
@@ -827,11 +533,8 @@
     </div>
     <div class="mt-10 pt-6 [border-top:1px_solid_#23415f] flex flex-wrap gap-4 justify-between items-center">
       <p class="m-0 text-[14px] text-[#a9bdd1]">© 2026 Межпарламентская Ассамблея государств — участников Содружества Независимых Государств</p>
-      <div class="flex gap-1">
-        <a href="#tg" aria-label="Telegram" class="w-11 h-11 rounded-full flex items-center justify-center text-white [border:1px_solid_#2f4f70]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4.5 2.8 11.4c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.4c.6.4 1.4.1 1.6-.6L22.3 5.8c.2-.9-.6-1.6-1.3-1.3Z"></path><path d="m7.4 14.6 10-7.1-7.6 8.6"></path></svg></a>
-        <a href="#vk" aria-label="ВКонтакте" class="w-11 h-11 rounded-full flex items-center justify-center text-white [border:1px_solid_#2f4f70]"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"></rect><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" font-family="Golos Text, sans-serif">VK</text></svg></a>
-        <a href="#yt" aria-label="YouTube" class="w-11 h-11 rounded-full flex items-center justify-center text-white [border:1px_solid_#2f4f70]"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="m10 9.3 5 2.7-5 2.7z"></path></svg></a>
-        <a href="#rt" aria-label="Rutube" class="w-11 h-11 rounded-full flex items-center justify-center text-white [border:1px_solid_#2f4f70]"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"></rect><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Golos Text, sans-serif">R</text></svg></a>
+      <div class="flex gap-2"><a href="https://t.me/CISLive" aria-label="Telegram" class="social-link social-link-footer"><img src="./assets-new/icon-telegram.svg" alt="" width="19" height="19" class="ui-icon"></a>
+        <a href="https://vk.com/iacis" aria-label="ВКонтакте" class="social-link social-link-footer"><img src="./assets-new/icon-vk.svg" alt="" width="19" height="19" class="ui-icon"></a>
       </div>
     </div>
   </div>

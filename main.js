@@ -1,7 +1,7 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.querySelector('header');
 const menuButtons = [...header.querySelectorAll('[data-menu-toggle]')];
-const menuPanels = [...header.querySelectorAll('[data-mega-panel]')];
+const menuPanels = menuButtons.map((button) => document.getElementById(button.getAttribute('aria-controls')));
 const mobileMenu = document.querySelector('#mobile-menu');
 const mobileToggle = header.querySelector('[data-toggle-mobile]');
 const searchPanel = document.querySelector('#header-search');
@@ -78,7 +78,7 @@ mobileToggle.addEventListener('click', () => {
   showMobileMenu(mobileMenu.hidden);
 });
 
-matchMedia('(max-width: 1300px)').addEventListener('change', () => {
+matchMedia('(max-width: 1160px)').addEventListener('change', () => {
   showMenu(-1);
   pinnedMenu = false;
   showMobileMenu(false);
@@ -128,15 +128,11 @@ const tags = [...documentForm.querySelectorAll('.tag')];
 
 function filterDocuments() {
   const query = normalize(documentInput.value);
-  const status = documentForm.elements.status.value;
-  const field = documentForm.elements.field.value;
   const category = tags.find((tag) => tag.getAttribute('aria-pressed') === 'true')?.textContent;
   let shown = 0;
 
   for (const row of documentRows) {
     const matches = normalize(row.textContent).includes(query)
-      && (!status || row.dataset.status === status)
-      && (!field || row.dataset.field === field)
       && (!category || [row.dataset.category, row.dataset.field].includes(category));
     row.hidden = !matches;
     shown += Number(matches);
@@ -165,10 +161,12 @@ for (const tag of tags) {
 const siteEntries = [...document.querySelectorAll('main > section[aria-labelledby]')].flatMap((section) => {
   const heading = document.getElementById(section.getAttribute('aria-labelledby'));
   const entries = [{ id: section.id || heading.id, title: heading.textContent, text: heading.textContent }];
-  for (const [index, item] of [...section.querySelectorAll('.cardtitle, .prcard, [data-document]')].entries()) {
+  for (const [index, item] of [...section.querySelectorAll('.cardtitle, .project-card, [data-document]')].entries()) {
     item.id ||= heading.id + '-item-' + (index + 1);
-    const title = item.querySelector('.cardlink, .font-bold')?.textContent || item.textContent;
-    entries.push({ id: item.id, title: title.trim(), text: item.textContent });
+    const title = item.querySelector('.cardlink')?.textContent
+      || item.querySelector('img[alt]')?.alt
+      || item.textContent;
+    entries.push({ id: item.id, title: title.trim(), text: item.textContent + ' ' + title });
   }
   return entries;
 });
@@ -209,86 +207,60 @@ searchForm.addEventListener('submit', (event) => {
   }
 });
 
-function setupCarousel(carousel, delay) {
+function setupAnnouncements(carousel) {
   const slides = [...carousel.querySelectorAll('[data-slide]')];
   const dots = [...carousel.querySelectorAll('[data-carousel-go]')];
-  const number = carousel.querySelector('[data-slide-number]');
-  const rotation = carousel.querySelector('[data-toggle-rotation]');
-  const progress = dots.map((dot) => dot.querySelector('[data-slide-progress]'));
-  let index = 0;
-  let timer;
-  let paused = reducedMotion.matches;
+  let index = Number(carousel.dataset.initialSlide);
 
   function render(next) {
     index = (next + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       const active = i === index;
       slide.toggleAttribute('data-active', active);
-      if (slide.matches('a')) {
-        slide.setAttribute('aria-hidden', !active);
-        slide.tabIndex = active ? 0 : -1;
-      }
+      slide.setAttribute('aria-hidden', !active);
+      slide.tabIndex = active ? 0 : -1;
     });
-    dots.forEach((dot, i) => {
-      dot.setAttribute('aria-current', i === index);
-      const indicator = progress[i];
-      if (!indicator) return;
-      indicator.hidden = true;
-      if (i === index) {
-        // Reinsert to restart the progress animation after a manual selection.
-        indicator.replaceWith(indicator.cloneNode());
-        progress[i] = dot.querySelector('[data-slide-progress]');
-        progress[i].hidden = false;
-      }
-    });
-    if (number) {
-      number.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-    }
-  }
-
-  function restart() {
-    clearInterval(timer);
-    carousel.toggleAttribute('data-paused', paused);
-    if (rotation) {
-      rotation.setAttribute('aria-label', paused ? 'Возобновить автопрокрутку' : 'Остановить автопрокрутку');
-      rotation.querySelector('[data-play-icon]').toggleAttribute('hidden', !paused);
-      rotation.querySelector('[data-pause-icon]').toggleAttribute('hidden', paused);
-    }
-    if (!paused) {
-      timer = setInterval(() => {
-        if (rotation || !carousel.contains(document.activeElement)) render(index + 1);
-      }, delay);
-    }
-  }
-
-  function go(next) {
-    render(next);
-    restart();
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', i === index));
   }
 
   carousel.addEventListener('click', (event) => {
     const button = event.target.closest('button');
-    if (!button) return;
-    if (button === rotation) {
-      paused = !paused;
-      go(index);
-    } else if (button.matches('[data-carousel-go]')) {
-      go(Number(button.dataset.carouselGo));
-    } else if (button.matches('[data-carousel-step]')) {
-      go(index + Number(button.dataset.carouselStep));
+    if (button?.matches('[data-carousel-go]')) {
+      render(Number(button.dataset.carouselGo));
+    } else if (button?.matches('[data-carousel-step]')) {
+      render(index + Number(button.dataset.carouselStep));
     }
   });
 
-  reducedMotion.addEventListener('change', (event) => {
-    paused = event.matches;
-    go(index);
-  });
-
-  go(0);
+  render(index);
 }
 
-setupCarousel(document.querySelector('[data-carousel="hero"]'), 7000);
-setupCarousel(document.querySelector('[data-carousel="banners"]'), 8000);
+setupAnnouncements(document.querySelector('[data-carousel="banners"]'));
+
+const projectList = document.querySelector('#project-list');
+const projectButtons = [...document.querySelectorAll('[data-project]')];
+const projectCards = projectButtons.map((button) => document.getElementById(button.getAttribute('aria-controls')));
+
+function selectProject(index) {
+  projectButtons.forEach((button, i) => button.setAttribute('aria-current', i === index));
+}
+
+projectButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const card = projectCards[index];
+    selectProject(index);
+    card.focus({ preventScroll: true });
+    projectList.scrollTo({ left: card.offsetLeft });
+  });
+});
+
+projectList.addEventListener('scroll', () => {
+  const nearest = projectCards.reduce((closest, card, i) => (
+    Math.abs(card.offsetLeft - projectList.scrollLeft) < Math.abs(projectCards[closest].offsetLeft - projectList.scrollLeft)
+      ? i : closest
+  ), 0);
+  selectProject(nearest);
+}, { passive: true });
 
 const clocks = [...document.querySelectorAll('time[data-zone]')].map((element) => ({
   element,

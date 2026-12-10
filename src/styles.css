@@ -82,7 +82,7 @@ details[open] > .mobile-menu-link::after { transform: rotate(225deg); }
 .hero-kicker::before { content: ''; @apply rounded-full bg-gold shrink-0; width: 9px; height: 9px; margin-top: 8px; }
 .hero-v2 h1 {
   @apply mt-0 mb-8 font-bold;
-  max-width: 950px;
+  max-width: 1400px;
   font-size: clamp(32px, 3.35vw, 54px);
   line-height: 1.12;
   letter-spacing: -.025em;
